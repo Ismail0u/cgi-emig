@@ -1,0 +1,26 @@
+# Public site
+{$FRONTEND_DOMAIN} {
+	encode zstd gzip
+
+	# Revalidation is called by the backend on the private network only.
+	@revalidate path /api/revalidate
+	respond @revalidate 404
+
+	reverse_proxy frontend:3000
+}
+
+# CMS: Wagtail admin and media only. The read-only API is reachable on the private network
+# (Next.js -> backend:8000) and is deliberately not published on the Internet.
+{$CMS_DOMAIN} {
+	encode zstd gzip
+
+	@api path /api/*
+	respond @api 404
+
+	handle_path /media/* {
+		root * /srv/media
+		file_server
+	}
+
+	reverse_proxy backend:8000
+}
