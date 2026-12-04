@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/),
+versioning: [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Changed (refactoring before phase 3)
+- Every source file is now at most 200 lines: `pages` and `core` models are packages, seed data
+  lives in `apps/core/seeding/`, schemas in `lib/schemas/`, CSS in `styles/components/`, event,
+  news and project views are separate modules, backend tests are split by topic.
+- `IntroPage` abstract model replaces eight copies of the `intro` field (no migration).
+- CI: `scripts/check_file_length.py` enforces the limit.
+- No behaviour change, verified: no new migration, identical API payload structure (26 fixtures),
+  identical seeded content, identical rendered HTML (17 pages), identical production CSS.
+
+### Added (phase 2)
+- Design system (tokens, Archivo self-hosted, CSS components), all public pages and views, honest
+  empty states, navigation that shows only live pages.
+- Signed revalidation webhook (HMAC, tags), Draft Mode preview with signed 10-minute tokens
+  (`wagtail-headless-preview` 0.9.0), responsive WebP images, rich text resolved by the API.
+- `seed_content` command (draft texts from the club documents), `has_time` on events, scheduler
+  service, security headers compatible with the admin preview.
+- 45 backend and 102 frontend tests, including contract tests on real API payloads.
+
+### Added (phase 1)
+- Phase 1 foundation: Django 5.2 + Wagtail 7.4 LTS backend, PostgreSQL, content models,
+  editorial roles and approval workflow, read-only public API, `bootstrap_site` command.
+- Next.js 16 frontend skeleton with a Zod-validated API client and contract tests.
+- Docker Compose stack (PostgreSQL, backend, frontend, Caddy), GitHub Actions CI, Dependabot.
+- ADR 0001–0005, inconsistency register, runbook skeleton.
