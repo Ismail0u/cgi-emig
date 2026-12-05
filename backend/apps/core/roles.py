@@ -42,19 +42,28 @@ def _page_permissions(group: Group, page: Page, codenames: list[str]) -> None:
         )
 
 
-def _collection_permissions(group: Group, actions: dict[str, tuple[str, ...]]) -> None:
-    root = Collection.get_first_root_node()
-    GroupCollectionPermission.objects.filter(group=group, collection=root).delete()
+def _collection_permissions(
+    group: Group,
+    actions: dict[str, tuple[str, ...]],
+    collection: Collection,
+) -> None:
+    GroupCollectionPermission.objects.filter(group=group, collection=collection).delete()
     for model, verbs in actions.items():
         app_label = "wagtailimages" if model == "image" else "wagtaildocs"
         for verb in verbs:
             GroupCollectionPermission.objects.create(
-                group=group, collection=root, permission=_perm(app_label, f"{verb}_{model}")
+                group=group,
+                collection=collection,
+                permission=_perm(app_label, f"{verb}_{model}"),
             )
 
 
 def setup_roles(home: Page | None = None) -> dict[str, Group]:
     """Create or refresh the three groups. Idempotent."""
+    from apps.pages.document_access import ensure_document_collections
+
+    _public, private = ensure_document_collections()
+    collection_root = Collection.get_first_root_node()
     admin_access = _perm("wagtailadmin", "access_admin")
     snippet_models = [("core", "teammember"), ("core", "partner"), ("core", "contactmessage")]
 
@@ -75,12 +84,35 @@ def setup_roles(home: Page | None = None) -> dict[str, Group]:
     contributor = _set_group(CONTRIBUTOR_GROUP, contributor_perms)
 
     _collection_permissions(
-        admin, {"image": ("add", "change", "choose"), "document": ("add", "change", "choose")}
+        admin,
+        {"image": ("add", "change", "choose")},
+        collection_root,
     )
     _collection_permissions(
-        editor, {"image": ("add", "change", "choose"), "document": ("add", "change", "choose")}
+        editor,
+        {"image": ("add", "change", "choose")},
+        collection_root,
     )
-    _collection_permissions(contributor, {"image": ("add", "choose"), "document": ("choose",)})
+    _collection_permissions(
+        contributor,
+        {"image": ("add", "choose")},
+        collection_root,
+    )
+    _collection_permissions(
+        admin,
+        {"document": ("add", "change", "choose")},
+        private,
+    )
+    _collection_permissions(
+        editor,
+        {"document": ("add", "change", "choose")},
+        private,
+    )
+    _collection_permissions(
+        contributor,
+        {"document": ("choose",)},
+        private,
+    )
 
     root = home or Page.get_first_root_node()
     _page_permissions(

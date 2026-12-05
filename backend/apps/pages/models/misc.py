@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-from urllib.parse import urljoin
-
-from django.conf import settings
 from django.db import models
 from modelcluster.fields import ParentalKey
 from wagtail.admin.panels import FieldPanel, InlinePanel
@@ -13,6 +10,7 @@ from wagtail.fields import StreamField
 from wagtail.models import Orderable, Page
 
 from ..blocks import BodyStreamBlock
+from ..document_access import PUBLIC_DOCUMENT_COLLECTION, public_document_url
 from .base import BasePage, IntroPage
 
 
@@ -53,10 +51,12 @@ class ResourcesPage(IntroPage):
                 "category": item.category,
                 "version": item.version,
                 "published_date": item.published_date.isoformat() if item.published_date else None,
-                "url": urljoin(settings.WAGTAILADMIN_BASE_URL, item.document.url),
+                "url": public_document_url(item.document),
             }
             for item in self.items.select_related("document")
-            if item.validated_by_be and item.document_id
+            if item.validated_by_be
+            and item.document_id
+            and item.document.collection.name == PUBLIC_DOCUMENT_COLLECTION
         ]
 
 
@@ -86,6 +86,13 @@ class ResourceItem(Orderable):
         FieldPanel("published_date"),
         FieldPanel("validated_by_be"),
     ]
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.document_id:
+            from ..document_access import sync_document_collection
+
+            sync_document_collection(self.document)
 
 
 class ContactPage(IntroPage):

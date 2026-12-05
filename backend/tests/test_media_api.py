@@ -1,8 +1,11 @@
 import json
 
 import pytest
+from django.http import Http404
+from django.urls import resolve, reverse
 from wagtail.models import Page
 
+from apps.pages.document_access import serve_resource_document
 from apps.pages.models import NewsPage
 
 from .conftest import publish
@@ -71,11 +74,45 @@ def test_only_validated_resources_are_exposed_with_absolute_urls(site, client):
     from django.core.files.base import ContentFile
     from wagtail.documents.models import Document
 
-    doc = Document.objects.create(title="Règlement", file=ContentFile(b"%PDF-1.4", name="r.pdf"))
+    public_doc = Document.objects.create(
+        title="Règlement", file=ContentFile(b"%PDF-1.4", name="reglement.pdf")
+    )
+    private_doc = Document.objects.create(
+        title="Brouillon", file=ContentFile(b"%PDF-1.4", name="brouillon.pdf")
+    )
     page = Page.objects.get(slug="ressources").specific
-    page.items.create(title="Validé", category="GOVERNANCE", document=doc, validated_by_be=True)
-    page.items.create(title="Brouillon", category="FORMS", document=doc, validated_by_be=False)
+    page.items.create(
+        title="Validé",
+        category="GOVERNANCE",
+        document=public_doc,
+        validated_by_be=True,
+    )
+    page.items.create(
+        title="Brouillon",
+        category="FORMS",
+        document=private_doc,
+        validated_by_be=False,
+    )
     page = publish(page)
     items = get(client, f"/api/v2/pages/{page.pk}/")["items_public"]
     assert [i["title"] for i in items] == ["Validé"]
     assert items[0]["url"].startswith("http")
+    assert "/media/" not in items[0]["url"]
+
+    public_path = reverse(
+        "wagtaildocs_serve",
+        args=(public_doc.pk, public_doc.filename),
+    )
+    private_path = reverse(
+        "wagtaildocs_serve",
+        args=(private_doc.pk, private_doc.filename),
+    )
+    assert resolve(private_path).func == serve_resource_document
+    public_doc.refresh_from_db()
+    private_doc.refresh_from_db()
+    assert public_doc.collection.name == "Documents publics"
+    assert private_doc.collection.name == "Documents en attente de validation"
+    assert client.get(public_path).status_code < 400
+    with pytest.raises(Http404):
+        serve_resource_document(None, private_doc.pk, private_doc.filename)
+    assert client.get(private_path).status_code >= 400

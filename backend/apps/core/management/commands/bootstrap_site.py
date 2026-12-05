@@ -10,6 +10,7 @@ from wagtail.models import Page, Site
 
 from apps.core.models import SiteSettings
 from apps.core.roles import setup_roles, setup_workflow
+from apps.pages.document_access import ensure_document_collections, sync_resource_documents
 from apps.pages.models import (
     AboutPage,
     BureauPage,
@@ -117,4 +118,6 @@ class Command(BaseCommand):
 
         setup_roles(home=Page.get_first_root_node())
         setup_workflow(home)
+        ensure_document_collections()
+        sync_resource_documents()
         self.stdout.write(self.style.SUCCESS("Site structure ready (all pages are drafts)."))

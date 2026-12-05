@@ -17,6 +17,13 @@
 	@api path /api/*
 	respond @api 404
 
+	@internal path /internal/*
+	respond @internal 404
+
+	# Wagtail documents are served through /documents with collection permissions.
+	@direct_document_media path /media/documents/*
+	respond @direct_document_media 404
+
 	handle_path /media/* {
 		root * /srv/media
 		file_server
