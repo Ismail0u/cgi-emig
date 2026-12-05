@@ -35,6 +35,9 @@ export function renderPage(page: AnyPage): ReactNode {
   return render(page);
 }
 
-export function PageView({ page }: { page: AnyPage }) {
+export function PageView({ page, status }: { page: AnyPage; status?: string }) {
+  if (page.meta.type === "pages.ContactPage") {
+    return <ContactView page={page as PageOf<"pages.ContactPage">} status={status} />;
+  }
   return <>{renderPage(page)}</>;
 }

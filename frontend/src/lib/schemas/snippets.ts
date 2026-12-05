@@ -34,6 +34,7 @@ export const siteSettingsSchema = z.object({
   postal_box: z.string(),
   street_address: z.string(),
   current_exercice: z.string(),
+  default_og_image: imageSchema,
 });
 
 /** Navigation listing: structural pages flagged `show_in_menus`. */

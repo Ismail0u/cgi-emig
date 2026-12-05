@@ -3,6 +3,7 @@ import { Breadcrumbs, EmptyState, PageHeader, Section, safe } from "@/components
 import { getPages } from "@/lib/api";
 import { formatWhen, isUpcoming } from "@/lib/format";
 import { eventStatusLabel, eventTypeLabel } from "@/lib/labels";
+import { eventJsonLd } from "@/lib/seo";
 import type { PageOf } from "@/lib/schemas";
 import { Fact } from "./facts";
 import { EventRows } from "./lists";
@@ -35,6 +36,10 @@ export async function EventIndexView({ page }: { page: PageOf<"pages.EventIndexP
 export function EventView({ page }: { page: PageOf<"pages.EventPage"> }) {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(page)) }}
+      />
       <PageHeader eyebrow={eventTypeLabel[page.event_type]} title={page.title} lede={page.summary}>
         <Breadcrumbs items={[{ label: "Événements", href: "/evenements" }, { label: page.title }]} />
       </PageHeader>

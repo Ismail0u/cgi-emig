@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EmptyState, Section, safe } from "@/components/ui";
 import { getPages, getSiteSettings } from "@/lib/api";
 import { isUpcoming } from "@/lib/format";
+import { organizationJsonLd } from "@/lib/seo";
 import type { PageOf } from "@/lib/schemas";
 import { EventRows, NewsRows } from "./lists";
 
@@ -21,6 +22,10 @@ export async function HomeView({ page }: { page: PageOf<"pages.HomePage"> }) {
   const words = mottoWords(page.tagline || settings?.motto || "");
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(settings)) }}
+      />
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero__grid">
           <div>

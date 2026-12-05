@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: "Club Génie Industriel – EMIG", template: "%s – CGI EMIG" },
   description: "Site officiel du Club Génie Industriel de l'EMIG, à Niamey.",
+  openGraph: { images: [{ url: "/share-image.svg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/share-image.svg"] },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

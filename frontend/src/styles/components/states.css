@@ -73,6 +73,37 @@
   font-size: var(--fs-md);
   font-weight: 700;
 }
+.contact-form {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 40rem;
+  margin-top: var(--s-6);
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  min-height: 3rem;
+  width: 100%;
+  border: var(--bw) solid var(--c-ink);
+  background: var(--c-white);
+  color: var(--c-ink);
+  font: inherit;
+  padding: var(--s-2);
+}
+.contact-form textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+.contact-form .honeypot {
+  position: absolute;
+  left: -10000px;
+}
+.form-status {
+  max-width: 40rem;
+  border-left: var(--s-1) solid var(--c-burgundy);
+  padding: var(--s-3);
+  background: var(--c-cream);
+}
 .draft-banner {
   position: sticky;
   top: 0;

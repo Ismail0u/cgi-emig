@@ -29,6 +29,7 @@ import {
 } from "./pages-activity";
 
 export * from "./blocks";
+export * from "./contact";
 export * from "./images";
 export * from "./pages-activity";
 export * from "./pages-club";

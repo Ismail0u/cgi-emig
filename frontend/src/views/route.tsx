@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageView } from "./registry";
 
 /** Server component behind every public route: resolve the page by path, then render its view. */
-export async function PageRoute({ path }: { path: string }) {
+export async function PageRoute({ path, status }: { path: string; status?: string }) {
   let page: AnyPage;
   try {
     page = await getPageByPath(path);
@@ -19,7 +19,7 @@ export async function PageRoute({ path }: { path: string }) {
     }
     throw error;
   }
-  return <PageView page={page} />;
+  return <PageView page={page} status={status} />;
 }
 
 export async function routeMetadata(path: string): Promise<Metadata> {

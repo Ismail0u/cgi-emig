@@ -118,6 +118,33 @@ export async function getPages<T extends PageType>(
   return items as PageOf<T>[];
 }
 
+const SITEMAP_PAGE_TYPES: readonly PageType[] = [
+  "pages.HomePage",
+  "pages.AboutPage",
+  "pages.BureauPage",
+  "pages.CommissionIndexPage",
+  "pages.CommissionPage",
+  "pages.InitiativePage",
+  "pages.EventIndexPage",
+  "pages.EventPage",
+  "pages.NewsIndexPage",
+  "pages.NewsPage",
+  "pages.ProjectIndexPage",
+  "pages.ProjectPage",
+  "pages.PartnersPage",
+  "pages.ResourcesPage",
+  "pages.ContactPage",
+  "pages.LegalPage",
+];
+
+/** Published CMS pages, with noindex pages removed for the search sitemap. */
+export async function getSitemapPages(): Promise<AnyPage[]> {
+  const lists = await Promise.all(
+    SITEMAP_PAGE_TYPES.map((type) => getPages(type, { limit: "50" })),
+  );
+  return lists.flat().filter((page) => !page.noindex);
+}
+
 /** First (and only) page of a singleton type such as the home page. */
 export async function getSingleton<T extends PageType>(type: T): Promise<PageOf<T> | null> {
   return (await getPages(type, { limit: "1" }))[0] ?? null;

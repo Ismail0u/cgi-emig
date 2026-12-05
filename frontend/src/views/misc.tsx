@@ -76,12 +76,52 @@ export function ResourcesView({ page }: { page: PageOf<"pages.ResourcesPage"> })
   );
 }
 
-export async function ContactView({ page }: { page: PageOf<"pages.ContactPage"> }) {
+export async function ContactView({
+  page,
+  status,
+}: {
+  page: PageOf<"pages.ContactPage">;
+  status?: string;
+}) {
   const s = await safe(getSiteSettings(), null);
+  const statusMessage: Record<string, string> = {
+    success: "Votre message a bien été envoyé.",
+    invalid: "Veuillez vérifier les informations saisies.",
+    spam: "Votre message n’a pas été envoyé.",
+    rate: "Veuillez patienter avant de renvoyer un message.",
+    error: "Le message n’a pas pu être envoyé. Réessayez plus tard.",
+  };
   return (
     <>
       <PageHeader eyebrow="Contact" title={page.title} lede={page.intro} />
       <div className="container page-body">
+        {status ? (
+          <p className="form-status" role="status" aria-live="polite">
+            {statusMessage[status] ?? statusMessage.error}
+          </p>
+        ) : null}
+        <form className="contact-form" action="/api/contact" method="post">
+          <label htmlFor="contact-name">Nom</label>
+          <input id="contact-name" name="name" type="text" minLength={2} maxLength={120} required />
+          <label htmlFor="contact-email">E-mail</label>
+          <input id="contact-email" name="email" type="email" maxLength={254} required />
+          <label htmlFor="contact-category">Sujet</label>
+          <select id="contact-category" name="category" required defaultValue="">
+            <option value="" disabled>Choisir un sujet</option>
+            <option value="STUDENT">Étudiant</option>
+            <option value="COMPANY">Entreprise</option>
+            <option value="PARTNERSHIP">Partenariat</option>
+            <option value="PRESS">Presse</option>
+            <option value="OTHER">Autre</option>
+          </select>
+          <label htmlFor="contact-message">Message</label>
+          <textarea id="contact-message" name="message" minLength={10} maxLength={4000} required />
+          <div className="honeypot" aria-hidden="true">
+            <label htmlFor="contact-website">Site web</label>
+            <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+          <button className="btn" type="submit">Envoyer le message</button>
+        </form>
         {s ? (
           <ul className="contact-list">
             {s.email ? (
