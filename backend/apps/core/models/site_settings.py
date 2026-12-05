@@ -57,6 +57,14 @@ class SiteSettings(BaseSiteSetting):
 
     def as_public_dict(self) -> dict:
         """Explicit allow-list of what the public API exposes."""
+        default_og = None
+        if self.default_og_image_id:
+            rendition = self.default_og_image.get_rendition("fill-1200x630|format-webp")
+            default_og = {
+                "url": rendition.url,
+                "width": rendition.width,
+                "height": rendition.height,
+            }
         return {
             "club_name": self.club_name,
             "motto": self.motto,
@@ -66,4 +74,5 @@ class SiteSettings(BaseSiteSetting):
             "postal_box": self.postal_box,
             "street_address": self.street_address,
             "current_exercice": self.current_exercice,
+            "default_og_image": default_og,
         }

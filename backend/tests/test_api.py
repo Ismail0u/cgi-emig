@@ -98,6 +98,7 @@ def test_site_settings_endpoint_exposes_allow_list_only(site, client):
         "postal_box",
         "street_address",
         "current_exercice",
+        "default_og_image",
     }
 
 

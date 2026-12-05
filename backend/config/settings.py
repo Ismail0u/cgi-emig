@@ -167,3 +167,8 @@ PREVIEW_MAX_AGE_SECONDS = 600
 # Revalidation: signed webhook to the frontend after publish/unpublish (empty secret = disabled).
 REVALIDATE_URL = os.environ.get("REVALIDATE_URL", f"{FRONTEND_URL}/api/revalidate")
 REVALIDATE_SECRET = os.environ.get("REVALIDATE_SECRET", "")
+
+# Internal contact endpoint: never under /api/v2 and never publicly documented.
+CONTACT_INTERNAL_SECRET = os.environ.get("CONTACT_INTERNAL_SECRET", "")
+CONTACT_IP_LIMIT = int(os.environ.get("CONTACT_IP_LIMIT", "5"))
+CONTACT_GLOBAL_LIMIT = int(os.environ.get("CONTACT_GLOBAL_LIMIT", "50"))
