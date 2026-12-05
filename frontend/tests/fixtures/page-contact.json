@@ -1,0 +1,28 @@
+{
+  "id": 17,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.ContactPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/17/",
+    "html_url": "http://localhost/contact/",
+    "slug": "contact",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.358743+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Contact",
+  "html_path": "contact",
+  "noindex": false,
+  "og_image": null,
+  "intro": "Écrivez au Bureau exécutif du Club Génie Industriel."
+}

@@ -1,0 +1,36 @@
+/* ---------------------------------------------------------------- initiative panels */
+.panels {
+  display: grid;
+  gap: var(--s-5);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  background: var(--c-blue-deep);
+  color: var(--c-white);
+  border-top: var(--bw-strong) solid var(--c-orange);
+}
+.panel--alt {
+  background: var(--c-ink);
+}
+.panel a {
+  color: var(--c-white);
+  font-weight: 700;
+}
+.panel__acronym {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1;
+}
+.panel__tagline {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+@media (min-width: 48rem) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+

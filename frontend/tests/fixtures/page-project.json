@@ -1,0 +1,36 @@
+{
+  "id": 23,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.ProjectPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/23/",
+    "html_url": "http://localhost/projets/projet-test/",
+    "slug": "projet-test",
+    "show_in_menus": false,
+    "first_published_at": "2026-11-20T01:27:15.560190+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 14,
+      "meta": {
+        "type": "pages.ProjectIndexPage",
+        "detail_url": "http://localhost:8000/api/v2/pages/14/",
+        "html_url": "http://localhost/projets/"
+      },
+      "title": "Projets"
+    }
+  },
+  "title": "Projet de test",
+  "html_path": "projets/projet-test",
+  "noindex": false,
+  "og_image": null,
+  "summary": "Résumé",
+  "status": "SELECTED",
+  "domain": "DIGITAL",
+  "call_edition": "Appel de test",
+  "team_public": "Équipe de test",
+  "cover_image": null,
+  "cover_alt": "",
+  "cover_decorative": false,
+  "body": []
+}

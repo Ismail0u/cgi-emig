@@ -1,0 +1,28 @@
+{
+  "id": 14,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.ProjectIndexPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/14/",
+    "html_url": "http://localhost/projets/",
+    "slug": "projets",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.266626+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Projets",
+  "html_path": "projets",
+  "noindex": false,
+  "og_image": null,
+  "intro": "Les projets accompagnés par la Cellule d'Innovation."
+}

@@ -1,0 +1,28 @@
+{
+  "id": 6,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.CommissionIndexPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/6/",
+    "html_url": "http://localhost/le-club/commissions/",
+    "slug": "commissions",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.078351+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 4,
+      "meta": {
+        "type": "pages.AboutPage",
+        "detail_url": "http://localhost:8000/api/v2/pages/4/",
+        "html_url": "http://localhost/le-club/"
+      },
+      "title": "Le Club"
+    }
+  },
+  "title": "Commissions",
+  "html_path": "le-club/commissions",
+  "noindex": false,
+  "og_image": null,
+  "intro": "Trois commissions d'épaulement assistent le Bureau exécutif."
+}

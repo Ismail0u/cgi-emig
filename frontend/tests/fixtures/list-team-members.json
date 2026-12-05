@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "total_count": 1
+  },
+  "items": [
+    {
+      "id": 1,
+      "meta": {
+        "type": "core.TeamMember",
+        "detail_url": "http://localhost:8000/api/v2/team-members/1/"
+      },
+      "display_name": "Personne de test",
+      "role": "PRESIDENT",
+      "role_label": "Président(e)",
+      "exercice": "2026-2027",
+      "display_order": 0,
+      "photo": null
+    }
+  ]
+}

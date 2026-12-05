@@ -1,0 +1,28 @@
+{
+  "id": 5,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.BureauPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/5/",
+    "html_url": "http://localhost/le-club/bureau/",
+    "slug": "bureau",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.048267+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 4,
+      "meta": {
+        "type": "pages.AboutPage",
+        "detail_url": "http://localhost:8000/api/v2/pages/4/",
+        "html_url": "http://localhost/le-club/"
+      },
+      "title": "Le Club"
+    }
+  },
+  "title": "Bureau exécutif",
+  "html_path": "le-club/bureau",
+  "noindex": false,
+  "og_image": null,
+  "intro": "Le Bureau exécutif de l'exercice en cours."
+}

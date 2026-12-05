@@ -1,0 +1,82 @@
+{
+  "id": 10,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.InitiativePage",
+    "detail_url": "http://localhost:8000/api/v2/pages/10/",
+    "html_url": "http://localhost/cellule-innovation/",
+    "slug": "cellule-innovation",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.140531+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Cellule d'Innovation",
+  "html_path": "cellule-innovation",
+  "noindex": false,
+  "og_image": null,
+  "key": "CI_CGI",
+  "official_name": "Cellule d'Innovation du Club Génie Industriel (CI-CGI)",
+  "tagline": "De l'idée à l'innovation",
+  "mission": "La Cellule d'Innovation accompagne les étudiants qui veulent développer une idée ou réaliser un projet technique, étape par étape, vers une réalisation concrète.",
+  "body": [
+    {
+      "type": "heading",
+      "value": "Qui peut proposer un projet",
+      "id": "6d8b932c-3a5f-49d7-abc7-eed833aa84bf"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p>Tout étudiant du domaine industriel de l'EMIG, seul ou en équipe. Les propositions peuvent concerner le génie industriel et les procédés de production, l'électromécanique et la maintenance, les énergies renouvelables, l'automatisation, l'électronique et la robotique, le numérique, ou toute autre solution technique répondant à un besoin concret.</p>",
+      "id": "6c2b44e8-647f-4167-b9a4-54b887c9492c"
+    },
+    {
+      "type": "steps",
+      "value": {
+        "title": "Déroulement",
+        "steps": [
+          {
+            "title": "Appel à projets",
+            "description": "Deux appels sont organisés dans l'année. L'étudiant dépose une fiche de candidature simple : l'idée, l'équipe et les besoins prévus."
+          },
+          {
+            "title": "Étude des dossiers",
+            "description": "Un comité de sélection, composé d'enseignants, de professionnels et de membres du Club, examine les propositions."
+          },
+          {
+            "title": "Sélection",
+            "description": "Les projets sont retenus selon leur intérêt, leur faisabilité et les moyens nécessaires."
+          },
+          {
+            "title": "Accompagnement",
+            "description": "Chaque équipe retenue reçoit un mentor, un suivi méthodologique et des ateliers pratiques, selon les disponibilités."
+          },
+          {
+            "title": "Présentation",
+            "description": "Les projets sont présentés lors du Challenge Innovation EMIG et de la Journée du Génie Industriel."
+          }
+        ]
+      },
+      "id": "5f401db4-fe2a-45c2-85a9-597dfc4edfd8"
+    },
+    {
+      "type": "heading",
+      "value": "Ce que la Cellule apporte",
+      "id": "4f182c25-d969-4101-92b3-1f95ff461ba4"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p>Un cadre de travail et un suivi régulier ; des échanges avec des enseignants, des ingénieurs et des techniciens ; un appui matériel du LERM AZIMUT-CGI et une aide à la recherche de partenaires ; l'occasion de présenter les réalisations et de recueillir des avis de professionnels.</p>",
+      "id": "ec775bf7-4eb8-4565-833d-914c42db9400"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+/* ---------------------------------------------------------------- hero (home) */
+.hero {
+  position: relative;
+  padding-block: var(--s-8) var(--s-8);
+  border-bottom: var(--bw) solid var(--c-ink);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(22, 27, 34, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 27, 34, 0.07) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  pointer-events: none;
+}
+.hero__grid {
+  position: relative;
+  display: grid;
+  gap: var(--s-7);
+}
+.hero__title {
+  font-size: var(--fs-display);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.hero__title span {
+  display: block;
+}
+.hero__title span:nth-child(2) {
+  color: var(--c-blue);
+}
+.hero__title span::before {
+  content: "";
+  display: inline-block;
+  width: 0.35em;
+  height: 0.09em;
+  margin-right: 0.15em;
+  vertical-align: 0.2em;
+  background: var(--c-orange);
+}
+.hero__intro {
+  font-size: var(--fs-md);
+  color: var(--c-ink);
+}
+@media (min-width: 64rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+  }
+}
+

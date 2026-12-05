@@ -1,0 +1,98 @@
+{
+  "id": 22,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.NewsPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/22/",
+    "html_url": "http://localhost/actualites/actualite-test/",
+    "slug": "actualite-test",
+    "show_in_menus": false,
+    "first_published_at": "2026-11-20T01:27:15.515857+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 12,
+      "meta": {
+        "type": "pages.NewsIndexPage",
+        "detail_url": "http://localhost:8000/api/v2/pages/12/",
+        "html_url": "http://localhost/actualites/"
+      },
+      "title": "Actualités"
+    }
+  },
+  "title": "Actualité de test",
+  "html_path": "actualites/actualite-test",
+  "noindex": false,
+  "og_image": null,
+  "date": "2026-11-20",
+  "category": "CLUB",
+  "summary": "Résumé de test",
+  "cover_image": {
+    "src": "http://localhost:8000/media/images/test.width-1440.format-webp.webp",
+    "width": 1440,
+    "height": 720,
+    "srcset": [
+      {
+        "url": "http://localhost:8000/media/images/test.width-480.format-webp.webp",
+        "width": 480
+      },
+      {
+        "url": "http://localhost:8000/media/images/test.width-960.format-webp.webp",
+        "width": 960
+      },
+      {
+        "url": "http://localhost:8000/media/images/test.width-1440.format-webp.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "cover_alt": "Vue de test",
+  "cover_decorative": false,
+  "related_event_public": {
+    "title": "Visite de test",
+    "html_path": "evenements/visite-test"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p>Texte <b>gras</b>.</p>",
+      "id": "60987bc7-5500-4bee-bf66-a916652aefee"
+    },
+    {
+      "type": "image",
+      "value": {
+        "image": {
+          "src": "http://localhost:8000/media/images/test.width-1440.format-webp.webp",
+          "width": 1440,
+          "height": 720,
+          "srcset": [
+            {
+              "url": "http://localhost:8000/media/images/test.width-480.format-webp.webp",
+              "width": 480
+            },
+            {
+              "url": "http://localhost:8000/media/images/test.width-960.format-webp.webp",
+              "width": 960
+            },
+            {
+              "url": "http://localhost:8000/media/images/test.width-1440.format-webp.webp",
+              "width": 1440
+            }
+          ]
+        },
+        "alt_text": "Vue",
+        "decorative": false,
+        "caption": "Légende"
+      },
+      "id": "257a688b-813f-4fc5-b7ce-69533f75226f"
+    },
+    {
+      "type": "callout",
+      "value": {
+        "title": "Note",
+        "text": "Texte"
+      },
+      "id": "7aee5f21-8372-4990-b26b-745b9fcc992e"
+    }
+  ]
+}

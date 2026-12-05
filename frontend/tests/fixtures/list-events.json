@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "total_count": 1
+  },
+  "items": [
+    {
+      "id": 21,
+      "meta": {
+        "seo_title": "",
+        "search_description": "",
+        "type": "pages.EventPage",
+        "detail_url": "http://localhost:8000/api/v2/pages/21/",
+        "html_url": "http://localhost/evenements/visite-test/",
+        "slug": "visite-test",
+        "show_in_menus": false,
+        "first_published_at": "2026-11-20T01:27:15.469525+01:00",
+        "alias_of": null,
+        "locale": "fr"
+      },
+      "title": "Visite de test",
+      "html_path": "evenements/visite-test",
+      "noindex": false,
+      "og_image": null,
+      "event_type": "VISIT",
+      "status": "CONFIRMED",
+      "start_datetime": "2026-11-30T01:27:15.444024+01:00",
+      "end_datetime": null,
+      "date_is_confirmed": true,
+      "has_time": true,
+      "location": "Niamey",
+      "capacity": null,
+      "summary": "",
+      "host_partner_public": {
+        "id": 1,
+        "name": "Structure de test"
+      },
+      "body": []
+    }
+  ]
+}

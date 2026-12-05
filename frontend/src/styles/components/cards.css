@@ -1,0 +1,73 @@
+/* ---------------------------------------------------------------- cards and grids */
+.grid-2,
+.grid-3 {
+  display: grid;
+  gap: var(--s-5);
+  list-style: none;
+}
+@media (min-width: 48rem) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  height: 100%;
+  padding: var(--s-5);
+  background: var(--c-paper-2);
+  border-top: var(--bw-strong) solid var(--c-ink);
+}
+.card h2,
+.card h3 {
+  font-size: var(--fs-md);
+}
+.card h2 a,
+.card h3 a {
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.card h2 a:hover,
+.card h3 a:hover {
+  color: var(--c-blue);
+  text-decoration: underline;
+}
+.card p {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.person__photo,
+.person__monogram {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--c-paper-2);
+  border-bottom: var(--bw-strong) solid var(--c-orange);
+}
+.person__monogram {
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-display);
+  font-weight: 800;
+  color: var(--c-blue);
+}
+.person__role {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.big-acronym {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--c-blue);
+}
+

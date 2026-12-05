@@ -1,0 +1,37 @@
+{
+  "id": 16,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.ResourcesPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/16/",
+    "html_url": "http://localhost/ressources/",
+    "slug": "ressources",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.328132+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Ressources",
+  "html_path": "ressources",
+  "noindex": false,
+  "og_image": null,
+  "intro": "Les documents officiels du club.",
+  "items_public": [
+    {
+      "title": "Règlement",
+      "category": "GOVERNANCE",
+      "version": "1",
+      "published_date": null,
+      "url": "http://localhost:8000/documents/1/doc.pdf"
+    }
+  ]
+}

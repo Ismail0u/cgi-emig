@@ -1,0 +1,74 @@
+{
+  "id": 4,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.AboutPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/4/",
+    "html_url": "http://localhost/le-club/",
+    "slug": "le-club",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.018102+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Le Club",
+  "html_path": "le-club",
+  "noindex": false,
+  "og_image": null,
+  "body": [
+    {
+      "type": "heading",
+      "value": "Qui sommes-nous",
+      "id": "4c8727ad-48c4-4a33-975d-af50face0f85"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p>Le Club Génie Industriel (CGI) rassemble les élèves du domaine industriel de l'École des Mines, de l'Industrie et de la Géologie (EMIG), à Niamey.</p>",
+      "id": "43c4fa13-74c1-4cc2-9031-cbe0c6f55d86"
+    },
+    {
+      "type": "heading",
+      "value": "Adhérer au club",
+      "id": "2341bd84-43ee-4b25-9c25-2daafd259b33"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p>L'adhésion est libre et volontaire. La qualité de membre s'acquiert avec la carte de membre, valable un an à compter de l'inscription. La cotisation est de 1 000 FCFA par trimestre. Le club compte des membres fondateurs, des membres d'honneur et des membres adhérents.</p>",
+      "id": "2f587a64-57ed-4d5d-8cf6-ae421ad7181b"
+    },
+    {
+      "type": "heading",
+      "value": "Comment le club est organisé",
+      "id": "d35dfffc-9815-4e51-8009-c8710bd4706a"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p>Le Bureau exécutif exécute les décisions des assemblées ; il est élu pour un mandat d'un an et compte une Présidente ou un Président, un Secrétaire Général, un Secrétaire chargé de l'Information et des Relations Extérieures, un Secrétaire chargé de l'Organisation et un Trésorier Général.</p>",
+      "id": "507ed219-315e-432c-85be-72f3293d5491"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p>Trois commissions d'épaulement assistent le Bureau : Information et Mobilisation, Organisation, Gestion. Un organe de contrôle des comptes, composé de deux membres élus hors du bureau, veille à la bonne gestion du patrimoine du club.</p>",
+      "id": "90d959eb-7a5f-422d-83d7-42f8a15e3e29"
+    },
+    {
+      "type": "heading",
+      "value": "Les instances",
+      "id": "b9d962fe-42a0-4556-8956-97e46065b019"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p>Le conseil consultatif se réunit une fois par an. Les assemblées générales se tiennent à l'EMIG ; elles traitent les questions à l'ordre du jour, révisent les textes du club, apprécient le bilan de l'exercice écoulé et élisent le Bureau.</p>",
+      "id": "37022e7a-3c80-4e88-8633-f17794a74d36"
+    }
+  ]
+}

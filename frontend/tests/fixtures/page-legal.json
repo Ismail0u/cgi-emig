@@ -1,0 +1,29 @@
+{
+  "id": 18,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.LegalPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/18/",
+    "html_url": "http://localhost/mentions-legales/",
+    "slug": "mentions-legales",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.388830+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Mentions légales",
+  "html_path": "mentions-legales",
+  "noindex": false,
+  "og_image": null,
+  "last_updated": null,
+  "body": []
+}

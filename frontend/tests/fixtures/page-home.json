@@ -1,0 +1,22 @@
+{
+  "id": 3,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.HomePage",
+    "detail_url": "http://localhost:8000/api/v2/pages/3/",
+    "html_url": "http://localhost/",
+    "slug": "accueil",
+    "show_in_menus": false,
+    "first_published_at": "2026-11-20T01:27:14.987284+01:00",
+    "alias_of": null,
+    "parent": null
+  },
+  "title": "Accueil",
+  "html_path": "",
+  "noindex": false,
+  "og_image": null,
+  "tagline": "Innovation – Rigueur – Performance",
+  "intro": "Le Club Génie Industriel rassemble les élèves du domaine industriel de l'EMIG, à Niamey. Il accompagne les projets techniques de ses membres et leur donne accès à du matériel et à des échanges avec le monde professionnel.",
+  "hero_image": null
+}

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "total_count": 1
+  },
+  "items": [
+    {
+      "id": 7,
+      "meta": {
+        "seo_title": "",
+        "search_description": "",
+        "type": "pages.CommissionPage",
+        "detail_url": "http://localhost:8000/api/v2/pages/7/",
+        "html_url": "http://localhost/le-club/commissions/cim/",
+        "slug": "cim",
+        "show_in_menus": true,
+        "first_published_at": "2026-11-20T01:27:15.108703+01:00",
+        "alias_of": null,
+        "locale": "fr"
+      },
+      "title": "Commission Information et Mobilisation",
+      "html_path": "le-club/commissions/cim",
+      "noindex": false,
+      "og_image": null,
+      "acronym": "CIM",
+      "full_name": "Commission Information et Mobilisation",
+      "attached_to": "SCI/RE",
+      "mission": ""
+    }
+  ]
+}

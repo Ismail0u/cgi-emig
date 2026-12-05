@@ -1,0 +1,28 @@
+{
+  "id": 12,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.NewsIndexPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/12/",
+    "html_url": "http://localhost/actualites/",
+    "slug": "actualites",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.205883+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Actualités",
+  "html_path": "actualites",
+  "noindex": false,
+  "og_image": null,
+  "intro": "Les nouvelles du club."
+}

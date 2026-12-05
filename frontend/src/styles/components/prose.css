@@ -1,0 +1,102 @@
+/* ---------------------------------------------------------------- prose and blocks */
+.prose {
+  max-width: var(--measure);
+}
+.prose > * + * {
+  margin-top: var(--s-4);
+}
+.prose h2 {
+  margin-top: var(--s-7);
+  font-size: var(--fs-lg);
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose h3 {
+  font-size: var(--fs-md);
+  margin-top: var(--s-5);
+}
+.prose ul,
+.prose ol {
+  padding-left: var(--s-5);
+}
+.prose li + li {
+  margin-top: var(--s-2);
+}
+.prose figure {
+  margin: var(--s-6) 0;
+}
+.prose figcaption {
+  margin-top: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.callout {
+  padding: var(--s-5);
+  background: var(--c-paper-2);
+  border-left: 6px solid var(--c-orange);
+}
+.callout__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-md);
+  font-weight: 800;
+}
+.callout p {
+  margin: 0;
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: var(--s-5);
+  max-width: 48rem;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: var(--bw) solid var(--c-ink);
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--c-orange);
+  line-height: 1;
+}
+.steps h3 {
+  font-size: var(--fs-md);
+  margin-bottom: var(--s-1);
+}
+.steps p {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+.pillars {
+  list-style: none;
+  display: grid;
+  gap: var(--s-5);
+}
+.pillars li {
+  padding-top: var(--s-4);
+  border-top: var(--bw-strong) solid var(--c-blue);
+}
+.pillars h3 {
+  font-size: var(--fs-md);
+  margin-bottom: var(--s-2);
+}
+.pillars p {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+@media (min-width: 48rem) {
+  .pillars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.block + .block {
+  margin-top: var(--s-7);
+}
+

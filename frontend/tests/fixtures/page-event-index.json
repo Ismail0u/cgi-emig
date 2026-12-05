@@ -1,0 +1,28 @@
+{
+  "id": 13,
+  "meta": {
+    "seo_title": "",
+    "search_description": "",
+    "type": "pages.EventIndexPage",
+    "detail_url": "http://localhost:8000/api/v2/pages/13/",
+    "html_url": "http://localhost/evenements/",
+    "slug": "evenements",
+    "show_in_menus": true,
+    "first_published_at": "2026-11-20T01:27:15.236232+01:00",
+    "alias_of": null,
+    "parent": {
+      "id": 3,
+      "meta": {
+        "type": "pages.HomePage",
+        "detail_url": "http://localhost:8000/api/v2/pages/3/",
+        "html_url": "http://localhost/"
+      },
+      "title": "Accueil"
+    }
+  },
+  "title": "Événements",
+  "html_path": "evenements",
+  "noindex": false,
+  "og_image": null,
+  "intro": "Visites, formations, conférences et rendez-vous du club."
+}
