@@ -5,6 +5,14 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (phase 3)
+- M3: sitemap and robots rules, Organization/Event JSON-LD, default social share image, and
+  noindex 404 metadata.
+- M2: internal contact endpoint with shared-secret protection, validation, honeypot, rate
+  limits, message storage, SMTP notification, and an accessible no-JavaScript Next.js form.
+- M1: resource documents use public/private Wagtail collections, direct `/media/documents/*`
+  downloads are blocked in Caddy, and only validated documents use the public download route.
+
 ### Changed (refactoring before phase 3)
 - Every source file is now at most 200 lines: `pages` and `core` models are packages, seed data
   lives in `apps/core/seeding/`, schemas in `lib/schemas/`, CSS in `styles/components/`, event,

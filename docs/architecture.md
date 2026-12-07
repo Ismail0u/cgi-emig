@@ -14,6 +14,9 @@ Visitor (mobile, slow network)
   allow-list in `config/api.py`); nothing is exposed by default.
 - **Consent by design:** people (`TeamMember`), partners (`Partner`) and student teams are exposed
   only once consent is recorded. Documents are exposed only once validated by the Bureau.
+- **Document downloads:** Caddy blocks direct `/media/documents/*` URLs. Validated documents are
+  served through Wagtail `/documents/` routes from the public collection; pending documents stay
+  in a private collection.
 - **Events** carry a status (proposed / confirmed / done / ...) so a planned activity is never
   shown as done; the host organisation is public only when confirmed or done.
 - **Contact form (phase 3):** the API stays read-only; the form will use a single internal write
