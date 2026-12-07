@@ -8,7 +8,7 @@
     "html_url": "http://localhost/actualites/actualite-test/",
     "slug": "actualite-test",
     "show_in_menus": false,
-    "first_published_at": "2026-11-20T01:27:15.515857+01:00",
+    "first_published_at": "2026-12-05T23:25:38.306050+01:00",
     "alias_of": null,
     "parent": {
       "id": 12,
@@ -24,7 +24,7 @@
   "html_path": "actualites/actualite-test",
   "noindex": false,
   "og_image": null,
-  "date": "2026-11-20",
+  "date": "2026-12-05",
   "category": "CLUB",
   "summary": "Résumé de test",
   "cover_image": {
@@ -56,7 +56,7 @@
     {
       "type": "paragraph",
       "value": "<p>Texte <b>gras</b>.</p>",
-      "id": "60987bc7-5500-4bee-bf66-a916652aefee"
+      "id": "1d243e69-942b-430b-8909-db6a5d7a95d7"
     },
     {
       "type": "image",
@@ -84,7 +84,7 @@
         "decorative": false,
         "caption": "Légende"
       },
-      "id": "257a688b-813f-4fc5-b7ce-69533f75226f"
+      "id": "0e0dc5b0-2ea0-4838-b052-360fbfdcd17f"
     },
     {
       "type": "callout",
@@ -92,7 +92,7 @@
         "title": "Note",
         "text": "Texte"
       },
-      "id": "7aee5f21-8372-4990-b26b-745b9fcc992e"
+      "id": "d61159e6-9d53-4b83-9fa4-d6d7f0157604"
     }
   ]
 }

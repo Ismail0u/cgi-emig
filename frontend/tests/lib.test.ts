@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { dateParts, formatDate, formatTime, formatWhen, initials, isUpcoming } from "@/lib/format";
 import { FOOTER_NAV, MAIN_NAV, visible } from "@/lib/nav";
-import { canonicalUrl, pageMetadata } from "@/lib/seo";
+import {
+  canonicalUrl,
+  eventJsonLd,
+  organizationJsonLd,
+  pageMetadata,
+} from "@/lib/seo";
 import { verifySignature } from "@/lib/signature";
 import { TAG_PATTERN, tags } from "@/lib/tags";
 import { createHmac } from "node:crypto";
+import robots from "@/app/robots";
 import { fixture } from "./helpers";
 import type { AnyPage } from "@/lib/schemas";
 
@@ -78,6 +84,16 @@ describe("signature", () => {
 });
 
 describe("seo", () => {
+  it("blocks previews and APIs from crawling and publishes the sitemap", () => {
+    process.env.SITE_URL = "https://cgi.example.org";
+    const result = robots();
+    expect(result.rules).toMatchObject({
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/preview", "/api/", "/internal/"],
+    });
+    expect(result.sitemap).toBe("https://cgi.example.org/sitemap.xml");
+  });
   it("builds canonical URLs", () => {
     process.env.SITE_URL = "https://cgi.example.org/";
     expect(canonicalUrl("")).toBe("https://cgi.example.org");
@@ -92,5 +108,31 @@ describe("seo", () => {
     expect(meta.alternates?.canonical).toBe("https://cgi.example.org/actualites/actualite-test");
     expect(meta.robots).toBeUndefined();
     expect(pageMetadata({ ...page, noindex: true }).robots).toEqual({ index: false, follow: false });
+  });
+
+  it("builds Organization and Event JSON-LD with real facts", () => {
+    process.env.SITE_URL = "https://cgi.example.org";
+    const settings = fixture("site-settings") as Parameters<typeof organizationJsonLd>[0];
+    const organization = organizationJsonLd(settings);
+    expect(organization["@type"]).toBe("Organization");
+    expect(organization.name).toBe("Club Génie Industriel de l'EMIG");
+    expect(organization.address?.addressLocality).toBe("Niamey");
+
+    const event = fixture("page-event") as Parameters<typeof eventJsonLd>[0];
+    const jsonLd = eventJsonLd(event);
+    expect(jsonLd["@type"]).toBe("Event");
+    expect(jsonLd.name).toBe("Visite de test");
+    expect(jsonLd.startDate).toBe(event.start_datetime);
+  });
+
+  it("uses a default share image when a page has no image", () => {
+    process.env.SITE_URL = "https://cgi.example.org";
+    const page = fixture("page-news") as AnyPage;
+    const meta = pageMetadata({ ...page, og_image: null });
+    expect(meta.openGraph?.images).toContainEqual({
+      url: "https://cgi.example.org/share-image.svg",
+      width: 1200,
+      height: 630,
+    });
   });
 });

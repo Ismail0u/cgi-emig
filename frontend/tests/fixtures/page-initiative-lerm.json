@@ -8,7 +8,7 @@
     "html_url": "http://localhost/lerm-azimut-cgi/",
     "slug": "lerm-azimut-cgi",
     "show_in_menus": true,
-    "first_published_at": "2026-11-20T01:27:15.174607+01:00",
+    "first_published_at": "2026-12-05T23:25:37.477263+01:00",
     "alias_of": null,
     "parent": {
       "id": 3,
@@ -32,12 +32,12 @@
     {
       "type": "heading",
       "value": "Pourquoi ce projet",
-      "id": "81fa1d06-b30e-49f8-9026-d5df0c897a61"
+      "id": "e6911071-3556-4ae5-b189-ebec7ea960ee"
     },
     {
       "type": "paragraph",
       "value": "<p>Les étudiants de l'EMIG réalisent des travaux pratiques, des maquettes et des projets qui demandent du matériel adapté. L'accès aux outils, aux composants et aux appareils de mesure est souvent difficile : les essais prennent du retard et certaines idées ne sont jamais réalisées faute de moyens.</p>",
-      "id": "33339eca-124c-4c38-9060-fae045e286bf"
+      "id": "88408b0a-b8cc-48d1-8a06-1043f01e37fd"
     },
     {
       "type": "pillars",
@@ -58,32 +58,32 @@
           }
         ]
       },
-      "id": "44e6e1c4-8f4b-4b3f-80c4-611525696976"
+      "id": "9bfa0659-9236-46fe-a5f2-b0f2dd03acc9"
     },
     {
       "type": "heading",
       "value": "Accès et gestion",
-      "id": "5f3e7f0d-1862-4b27-aaf6-c92c1df10cf7"
+      "id": "7bc11059-5f4e-4ad3-975b-15570784a4bc"
     },
     {
       "type": "paragraph",
       "value": "<p>L'accès est réservé aux membres actifs, à jour de leur cotisation et détenteurs de leur carte de membre. Chaque équipement reçu ou acheté est inscrit dans un registre d'inventaire. Les emprunts et les retours sont suivis par les responsables désignés par le Bureau exécutif.</p>",
-      "id": "8e720d3e-d348-4f23-8089-6c47af20ef3c"
+      "id": "d3b2b084-974c-4d95-9181-3cda2521e8ec"
     },
     {
       "type": "heading",
       "value": "Comment le matériel est réuni",
-      "id": "c66f1f2f-1655-484a-8500-c2533c3d4ba9"
+      "id": "79362255-3a6f-4b8c-ba54-96c33ef8d94a"
     },
     {
       "type": "paragraph",
       "value": "<p>Le LERM se constitue progressivement : cotisations, dons, prêts, mises à disposition ou achats pris en charge par des entreprises, contributions des anciens de l'EMIG et partenariats conclus par le Club. Chaque contribution est utilisée conformément à l'accord conclu, et le Club délivre un accusé de réception pour tout don.</p>",
-      "id": "294163f5-415a-45b6-a01a-9f3b878efa5a"
+      "id": "2eced879-14e3-4cab-a17e-3435a5cb8c53"
     },
     {
       "type": "paragraph",
       "value": "<p>Le LERM apporte aussi un appui matériel aux projets retenus par la Cellule d'Innovation.</p>",
-      "id": "7835f523-4ced-4bfd-85e6-054f2a32db4d"
+      "id": "41fbfc7c-605b-4c75-a29d-49e6ab9b9452"
     }
   ]
 }

@@ -3,10 +3,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Stream } from "@/components/Stream";
 import { SiteFooter, SiteHeader } from "@/components/Site";
+import NotFound from "@/app/not-found";
 import type { AnyPage, PageType } from "@/lib/schemas";
 import { pageSchemas } from "@/lib/schemas";
 import { EventRows } from "@/views/lists";
-import { renderPage } from "@/views/registry";
+import { PageView, renderPage } from "@/views/registry";
 import { fixture, fixtureNames, stubCms } from "./helpers";
 
 /** Server components may be async: resolve them, then render the (synchronous) tree. */
@@ -40,6 +41,38 @@ describe("every page type renders from real backend payloads", () => {
     levels.forEach((level, i) => {
       if (i > 0) expect(level, `${name}: h${levels[i - 1]} then h${level}`).toBeLessThanOrEqual((levels[i - 1] ?? 0) + 1);
     });
+  });
+});
+
+describe("contact form", () => {
+  it("renders a native POST form", async () => {
+    stubCms();
+    const page = fixture("page-contact") as AnyPage;
+    const out = await html(renderPage(page));
+    expect(out).toContain('action="/api/contact"');
+    expect(out).toContain('method="post"');
+    expect(out).toContain('name="name"');
+    expect(out).toContain('name="email"');
+    expect(out).toContain('name="category"');
+    expect(out).toContain('name="message"');
+    expect(out).toContain('name="website"');
+  });
+
+  it("announces a submission status with aria-live", async () => {
+    stubCms();
+    const page = fixture("page-contact") as AnyPage;
+    const out = await html(<PageView page={page} status="success" />);
+    expect(out).toContain('role="status"');
+    expect(out).toContain('aria-live="polite"');
+    expect(out).toContain("Votre message a bien été envoyé.");
+  });
+});
+
+describe("404 page", () => {
+  it("offers a clear return link", async () => {
+    const out = await html(<NotFound />);
+    expect(out).toContain("Cette page n'existe pas");
+    expect(out).toContain('href="/"');
   });
 });
 

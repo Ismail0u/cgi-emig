@@ -6,6 +6,7 @@ import {
   getPageByPath,
   getPages,
   getPreviewPage,
+  getSitemapPages,
   getSingleton,
   getSiteSettings,
   getTeamMembers,
@@ -71,6 +72,26 @@ describe("api client", () => {
     expect(paths.get("le-club")).toBe("Le Club");
     expect(paths.has("le-club/bureau")).toBe(true);
     expect((fetchMock.mock.calls[0]?.[1] as Init).next?.tags).toEqual([tags.nav]);
+  });
+
+  it("lists sitemap pages and removes noindex pages", async () => {
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url.includes("type=pages.NewsPage")) {
+        const visible = fixture("list-news") as { items: Array<Record<string, unknown>> };
+        return reply({
+          meta: { total_count: 2 },
+          items: [
+            visible.items[0],
+            { ...visible.items[0], id: 999, html_path: "actualites/interdit", noindex: true },
+          ],
+        });
+      }
+      return reply({ meta: { total_count: 0 }, items: [] });
+    });
+    const pages = await getSitemapPages();
+    expect(pages.every((page) => !page.noindex)).toBe(true);
+    expect(pages.map((page) => page.html_path)).toContain("actualites/actualite-test");
+    expect(pages.map((page) => page.html_path)).not.toContain("actualites/interdit");
   });
 
   it("never caches the preview request", async () => {

@@ -8,7 +8,7 @@
     "html_url": "http://localhost/cellule-innovation/",
     "slug": "cellule-innovation",
     "show_in_menus": true,
-    "first_published_at": "2026-11-20T01:27:15.140531+01:00",
+    "first_published_at": "2026-12-05T23:25:37.409847+01:00",
     "alias_of": null,
     "parent": {
       "id": 3,
@@ -32,12 +32,12 @@
     {
       "type": "heading",
       "value": "Qui peut proposer un projet",
-      "id": "6d8b932c-3a5f-49d7-abc7-eed833aa84bf"
+      "id": "46cf9528-9092-480c-9c50-bd742d8754ec"
     },
     {
       "type": "paragraph",
       "value": "<p>Tout étudiant du domaine industriel de l'EMIG, seul ou en équipe. Les propositions peuvent concerner le génie industriel et les procédés de production, l'électromécanique et la maintenance, les énergies renouvelables, l'automatisation, l'électronique et la robotique, le numérique, ou toute autre solution technique répondant à un besoin concret.</p>",
-      "id": "6c2b44e8-647f-4167-b9a4-54b887c9492c"
+      "id": "dff7f69f-7f32-476c-a37e-e77e670bcb0b"
     },
     {
       "type": "steps",
@@ -66,17 +66,17 @@
           }
         ]
       },
-      "id": "5f401db4-fe2a-45c2-85a9-597dfc4edfd8"
+      "id": "7670b05f-068e-4c7f-abfd-1957629d3ddc"
     },
     {
       "type": "heading",
       "value": "Ce que la Cellule apporte",
-      "id": "4f182c25-d969-4101-92b3-1f95ff461ba4"
+      "id": "10b7dfcf-91f3-4a9b-9931-df3c2c4a1c98"
     },
     {
       "type": "paragraph",
       "value": "<p>Un cadre de travail et un suivi régulier ; des échanges avec des enseignants, des ingénieurs et des techniciens ; un appui matériel du LERM AZIMUT-CGI et une aide à la recherche de partenaires ; l'occasion de présenter les réalisations et de recueillir des avis de professionnels.</p>",
-      "id": "ec775bf7-4eb8-4565-833d-914c42db9400"
+      "id": "cd27c3a5-31e9-406b-b8c3-b9636323243d"
     }
   ]
 }

@@ -10,7 +10,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/4/",
         "html_url": "http://localhost/le-club/",
         "slug": "le-club",
-        "first_published_at": "2026-11-20T01:27:15.018102+01:00"
+        "first_published_at": "2026-12-05T23:25:37.142404+01:00"
       },
       "title": "Le Club"
     },
@@ -21,7 +21,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/5/",
         "html_url": "http://localhost/le-club/bureau/",
         "slug": "bureau",
-        "first_published_at": "2026-11-20T01:27:15.048267+01:00"
+        "first_published_at": "2026-12-05T23:25:37.208114+01:00"
       },
       "title": "Bureau exécutif"
     },
@@ -32,7 +32,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/6/",
         "html_url": "http://localhost/le-club/commissions/",
         "slug": "commissions",
-        "first_published_at": "2026-11-20T01:27:15.078351+01:00"
+        "first_published_at": "2026-12-05T23:25:37.274435+01:00"
       },
       "title": "Commissions"
     },
@@ -43,7 +43,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/7/",
         "html_url": "http://localhost/le-club/commissions/cim/",
         "slug": "cim",
-        "first_published_at": "2026-11-20T01:27:15.108703+01:00"
+        "first_published_at": "2026-12-05T23:25:37.339361+01:00"
       },
       "title": "Commission Information et Mobilisation"
     },
@@ -54,7 +54,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/10/",
         "html_url": "http://localhost/cellule-innovation/",
         "slug": "cellule-innovation",
-        "first_published_at": "2026-11-20T01:27:15.140531+01:00"
+        "first_published_at": "2026-12-05T23:25:37.409847+01:00"
       },
       "title": "Cellule d'Innovation"
     },
@@ -65,7 +65,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/11/",
         "html_url": "http://localhost/lerm-azimut-cgi/",
         "slug": "lerm-azimut-cgi",
-        "first_published_at": "2026-11-20T01:27:15.174607+01:00"
+        "first_published_at": "2026-12-05T23:25:37.477263+01:00"
       },
       "title": "LERM AZIMUT-CGI"
     },
@@ -76,7 +76,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/12/",
         "html_url": "http://localhost/actualites/",
         "slug": "actualites",
-        "first_published_at": "2026-11-20T01:27:15.205883+01:00"
+        "first_published_at": "2026-12-05T23:25:37.543046+01:00"
       },
       "title": "Actualités"
     },
@@ -87,7 +87,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/13/",
         "html_url": "http://localhost/evenements/",
         "slug": "evenements",
-        "first_published_at": "2026-11-20T01:27:15.236232+01:00"
+        "first_published_at": "2026-12-05T23:25:37.622256+01:00"
       },
       "title": "Événements"
     },
@@ -98,7 +98,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/14/",
         "html_url": "http://localhost/projets/",
         "slug": "projets",
-        "first_published_at": "2026-11-20T01:27:15.266626+01:00"
+        "first_published_at": "2026-12-05T23:25:37.689531+01:00"
       },
       "title": "Projets"
     },
@@ -109,7 +109,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/15/",
         "html_url": "http://localhost/partenaires/",
         "slug": "partenaires",
-        "first_published_at": "2026-11-20T01:27:15.297239+01:00"
+        "first_published_at": "2026-12-05T23:25:37.753331+01:00"
       },
       "title": "Partenaires"
     },
@@ -120,7 +120,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/16/",
         "html_url": "http://localhost/ressources/",
         "slug": "ressources",
-        "first_published_at": "2026-11-20T01:27:15.328132+01:00"
+        "first_published_at": "2026-12-05T23:25:37.821468+01:00"
       },
       "title": "Ressources"
     },
@@ -131,7 +131,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/17/",
         "html_url": "http://localhost/contact/",
         "slug": "contact",
-        "first_published_at": "2026-11-20T01:27:15.358743+01:00"
+        "first_published_at": "2026-12-05T23:25:37.892135+01:00"
       },
       "title": "Contact"
     },
@@ -142,7 +142,7 @@
         "detail_url": "http://localhost:8000/api/v2/pages/18/",
         "html_url": "http://localhost/mentions-legales/",
         "slug": "mentions-legales",
-        "first_published_at": "2026-11-20T01:27:15.388830+01:00"
+        "first_published_at": "2026-12-05T23:25:37.964514+01:00"
       },
       "title": "Mentions légales"
     }
