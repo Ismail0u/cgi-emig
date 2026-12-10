@@ -1,7 +1,8 @@
 /* ---------------------------------------------------------------- states and misc */
 .empty {
-  padding: var(--s-6);
-  border: var(--bw) dashed var(--c-ink-2);
+  padding: var(--s-5) var(--s-6);
+  border-left: var(--bw-strong) solid var(--c-orange);
+  background: var(--c-paper-2);
   color: var(--c-ink-2);
 }
 .empty strong {
@@ -14,6 +15,16 @@
   padding-block: var(--s-8);
   background: var(--c-blue-deep);
   color: var(--c-white);
+}
+.cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+.cta-band .eyebrow {
+  color: var(--c-paper-2);
 }
 .cta-band h2 {
   font-size: var(--fs-xl);
@@ -102,7 +113,7 @@
   max-width: 40rem;
   border-left: var(--s-1) solid var(--c-burgundy);
   padding: var(--s-3);
-  background: var(--c-cream);
+  background: var(--c-paper-2);
 }
 .draft-banner {
   position: sticky;

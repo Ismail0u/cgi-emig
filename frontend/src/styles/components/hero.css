@@ -1,16 +1,17 @@
-/* ---------------------------------------------------------------- hero (home) */
+/* ---------------------------------------------------------------- home hero */
 .hero {
   position: relative;
-  padding-block: var(--s-8) var(--s-8);
-  border-bottom: var(--bw) solid var(--c-ink);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  border-bottom: var(--bw) solid var(--c-line);
   overflow: hidden;
 }
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(22, 27, 34, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22, 27, 34, 0.07) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(32, 40, 50, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 40, 50, 0.055) 1px, transparent 1px);
   background-size: 2.5rem 2.5rem;
   pointer-events: none;
 }
@@ -19,10 +20,15 @@
   display: grid;
   gap: var(--s-7);
 }
+.hero__copy,
+.hero__aside {
+  min-width: 0;
+}
 .hero__title {
+  max-width: 8ch;
   font-size: var(--fs-display);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
 }
 .hero__title span {
   display: block;
@@ -33,20 +39,79 @@
 .hero__title span::before {
   content: "";
   display: inline-block;
-  width: 0.35em;
-  height: 0.09em;
-  margin-right: 0.15em;
+  width: 0.32em;
+  height: 0.085em;
+  margin-right: 0.14em;
   vertical-align: 0.2em;
   background: var(--c-orange);
 }
+.hero__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+}
 .hero__intro {
+  max-width: 43ch;
+  margin: 0;
   font-size: var(--fs-md);
-  color: var(--c-ink);
+  line-height: 1.55;
+  color: var(--c-ink-2);
+}
+.hero__art {
+  overflow: hidden;
+  border: var(--bw) solid var(--c-line);
+  background: var(--c-blue-deep);
+}
+.hero__image,
+.hero__visual {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.hero__visual {
+  position: relative;
+  display: grid;
+  align-content: end;
+  overflow: hidden;
+  padding: var(--s-5);
+  color: var(--c-white);
+  background-color: var(--c-blue-deep);
+  background-image:
+    linear-gradient(rgba(245, 246, 244, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 246, 244, 0.1) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  width: 68%;
+  aspect-ratio: 1;
+  right: -14%;
+  top: -40%;
+  border: 1px solid rgba(245, 246, 244, 0.5);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgba(245, 246, 244, 0.04), 0 0 0 4rem rgba(245, 246, 244, 0.04);
+}
+.hero__visual-mark {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+}
+.hero__visual-label {
+  position: relative;
+  margin-top: var(--s-4);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 @media (min-width: 64rem) {
   .hero__grid {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    align-items: end;
+    grid-template-columns: minmax(0, 7fr) minmax(18rem, 5fr);
+    align-items: center;
+    gap: clamp(var(--s-7), 6vw, var(--s-9));
   }
 }
-

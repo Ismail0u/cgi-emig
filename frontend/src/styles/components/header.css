@@ -1,15 +1,17 @@
 /* ---------------------------------------------------------------- header */
 .site-header {
   background: var(--c-paper);
-  border-bottom: var(--bw) solid var(--c-ink);
-  position: relative;
+  border-bottom: var(--bw) solid var(--c-line);
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 .site-header__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  min-height: var(--header-h);
+  min-height: 5rem;
 }
 .brand {
   display: flex;
@@ -19,7 +21,7 @@
   text-decoration: none;
 }
 .brand img {
-  width: 3.5rem;
+  width: 3rem;
   height: auto;
   mix-blend-mode: multiply; /* the logo file has a white background */
 }
@@ -28,8 +30,9 @@
   line-height: 1.15;
 }
 .brand__text strong {
-  font-size: 1.05rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
 }
 .brand__text span {
   font-size: 0.75rem;
@@ -44,26 +47,36 @@
 .nav-mobile ul {
   list-style: none;
   display: flex;
-  gap: var(--s-5);
+  gap: var(--s-3);
   align-items: center;
 }
-.nav-desktop a,
-.nav-mobile a {
+.nav-desktop .nav-link,
+.nav-mobile .nav-link {
   color: var(--c-ink);
   font-weight: 600;
   text-decoration: none;
-  padding-block: var(--s-2);
+  padding: var(--s-2) var(--s-3);
   border-bottom: var(--bw-strong) solid transparent;
 }
-.nav-desktop a:hover,
-.nav-mobile a:hover {
+.nav-desktop .nav-link:hover,
+.nav-mobile .nav-link:hover,
+.nav-desktop .nav-link--active,
+.nav-mobile .nav-link--active {
   border-bottom-color: var(--c-orange);
 }
-.nav-desktop a.btn,
-.nav-mobile a.btn {
+.nav-desktop .nav-link--cta,
+.nav-mobile .nav-link--cta {
+  display: inline-flex;
+  align-items: center;
   color: var(--c-white);
-  border-bottom: var(--bw) solid var(--c-blue);
+  background: var(--c-blue);
+  border: var(--bw) solid var(--c-blue);
   padding: var(--s-2) var(--s-5);
+}
+.nav-desktop .nav-link--cta:hover,
+.nav-mobile .nav-link--cta:hover {
+  color: var(--c-white);
+  background: var(--c-blue-deep);
 }
 .nav-mobile summary {
   list-style: none;
@@ -72,7 +85,8 @@
   display: inline-flex;
   align-items: center;
   padding: var(--s-2) var(--s-4);
-  border: var(--bw) solid var(--c-ink);
+  gap: var(--s-3);
+  border: var(--bw) solid var(--c-line);
   border-radius: var(--radius);
   font-weight: 700;
 }
@@ -83,14 +97,48 @@
   background: var(--c-ink);
   color: var(--c-paper);
 }
+.nav-mobile__icon,
+.nav-mobile__icon::before,
+.nav-mobile__icon::after {
+  display: block;
+  width: 1rem;
+  height: 2px;
+  background: currentColor;
+}
+.nav-mobile__icon {
+  position: relative;
+}
+.nav-mobile__icon::before,
+.nav-mobile__icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.nav-mobile__icon::before {
+  top: -0.3rem;
+}
+.nav-mobile__icon::after {
+  top: 0.3rem;
+}
+.nav-mobile[open] .nav-mobile__icon::before {
+  transform: translateY(0.3rem) rotate(45deg);
+}
+.nav-mobile[open] .nav-mobile__icon::after {
+  transform: translateY(-0.3rem) rotate(-45deg);
+}
+.nav-mobile[open] .nav-mobile__icon {
+  background: transparent;
+}
 .nav-mobile nav {
   position: absolute;
   left: 0;
   right: 0;
   top: 100%;
   z-index: 50;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
   background: var(--c-paper);
-  border-bottom: var(--bw) solid var(--c-ink);
+  border-bottom: var(--bw) solid var(--c-line);
   padding: var(--s-4) var(--gutter) var(--s-6);
 }
 .nav-mobile ul {
@@ -107,11 +155,17 @@
   font-size: var(--fs-md);
   border-bottom: 0;
 }
+.nav-mobile .nav-link--active:not(.nav-link--cta) {
+  padding-left: var(--s-3);
+  border-left: var(--bw-strong) solid var(--c-orange);
+  color: var(--c-blue);
+  background: var(--c-paper-2);
+}
 .nav-mobile li:last-child {
   border-bottom: 0;
   padding-top: var(--s-4);
 }
-.nav-mobile li a.btn {
+.nav-mobile li .nav-link--cta {
   display: inline-flex;
   font-size: var(--fs-base);
   padding-block: var(--s-2);

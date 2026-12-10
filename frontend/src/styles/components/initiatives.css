@@ -4,29 +4,103 @@
   gap: var(--s-5);
 }
 .panel {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
-  padding: var(--s-6);
-  background: var(--c-blue-deep);
+  min-height: 19rem;
+  padding: clamp(var(--s-5), 4vw, var(--s-7));
+  background-color: var(--c-blue-deep);
+  background-image:
+    linear-gradient(rgba(245, 246, 244, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 246, 244, 0.055) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
   color: var(--c-white);
   border-top: var(--bw-strong) solid var(--c-orange);
 }
-.panel--alt {
-  background: var(--c-ink);
+.panel--lerm {
+  background-color: var(--c-ink);
 }
 .panel a {
+  align-self: flex-start;
+  margin-top: auto;
   color: var(--c-white);
   font-weight: 700;
+  text-decoration-thickness: 1px;
 }
 .panel__acronym {
-  font-size: var(--fs-xl);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.045em;
 }
 .panel__tagline {
   font-size: var(--fs-md);
   font-weight: 600;
+}
+.panel h3 {
+  max-width: 36ch;
+  font-size: var(--fs-md);
+}
+.panel p {
+  max-width: 56ch;
+  margin: 0;
+}
+.partner-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--s-4);
+  list-style: none;
+}
+.partner {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  min-height: 10rem;
+  padding: var(--s-5);
+  border-top: var(--bw-strong) solid var(--c-blue);
+  background: var(--c-paper-2);
+}
+.partner__logo {
+  width: auto;
+  max-width: 100%;
+  max-height: 4rem;
+  object-fit: contain;
+  object-position: left center;
+}
+.partner h3 {
+  font-size: var(--fs-md);
+}
+.partner p {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+.initiative__tagline {
+  max-width: 42ch;
+  margin-top: var(--s-5);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  color: var(--c-blue);
+}
+.initiative__mark {
+  margin-top: var(--s-6);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 7vw, 5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: var(--c-orange);
+}
+.initiative-page--lerm .initiative__mark {
+  color: var(--c-blue);
+}
+.initiative__aside {
+  padding: var(--s-5);
+  background: var(--c-paper-2);
+  border-top-color: var(--c-orange);
 }
 @media (min-width: 48rem) {
   .panels {

@@ -22,7 +22,8 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 600;
   line-height: var(--lh-snug);
   letter-spacing: -0.015em;
   text-wrap: balance;

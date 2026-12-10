@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/Site";
 import { siteUrl } from "@/lib/env";
+import "@/styles/fonts.css";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/components/buttons.css";
@@ -16,13 +16,6 @@ import "@/styles/components/cards.css";
 import "@/styles/components/prose.css";
 import "@/styles/components/states.css";
 
-const archivo = localFont({
-  src: "../fonts/archivo-latin-wght-normal.woff2",
-  weight: "100 900",
-  variable: "--font-archivo",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: "Club Génie Industriel – EMIG", template: "%s – CGI EMIG" },
@@ -33,7 +26,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={archivo.variable}>
+    <html lang="fr">
+      <head>
+        <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <a className="skip-link" href="#contenu">
           Aller au contenu

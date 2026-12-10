@@ -1,11 +1,11 @@
 /*
  * Design tokens. Single source of truth for the visual identity.
- * Colours were measured on the club logo (raster): orange #e64a21, blue #08529c, burgundy #731029.
+ * The navy and graphite palette keeps the club's existing logo legible on a warm technical paper.
  *
  * Contrast rules (checked by tests/tokens.test.ts):
  *  - ink and ink-2 on paper: body text.
  *  - blue on paper: links and headings (>= 4.5:1).
- *  - orange NEVER carries small text: it is for rules, markers, focus rings and large numerals.
+ *  - orange is reserved for rules, markers, focus rings and large numerals.
  *  - burgundy is a rare accent (draft banner, one panel).
  *
  * Breakpoints (media queries cannot read custom properties, values repeated in styles/components/*.css):
@@ -13,19 +13,20 @@
  */
 :root {
   /* colors */
-  --c-paper: #f6f3ec;
-  --c-paper-2: #ece8de;
-  --c-line: #cbc5b6;
-  --c-ink: #161b22;
-  --c-ink-2: #444c59;
-  --c-blue: #08529c;
-  --c-blue-deep: #063b70;
-  --c-orange: #e64a21;
+  --c-paper: #f5f6f4;
+  --c-paper-2: #dce1e5;
+  --c-line: #8a95a1;
+  --c-ink: #202832;
+  --c-ink-2: #35404b;
+  --c-blue: #174d6e;
+  --c-blue-deep: #101d32;
+  --c-orange: #b85a00;
   --c-burgundy: #731029;
   --c-white: #ffffff;
 
-  /* typography: one family (Archivo variable, self-hosted) */
-  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* typography: self-hosted variable fonts, with system fallbacks */
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --fs-sm: 0.875rem;
   --fs-base: 1.0625rem;
   --fs-md: 1.25rem;
