@@ -1,3 +1,16 @@
+{
+	auto_https disable_redirects
+}
+
+# Keep redirects aligned with the published host port, which may differ from 443 locally.
+http://{$FRONTEND_DOMAIN} {
+	redir https://{$FRONTEND_DOMAIN}:{$CADDY_HTTPS_PORT}{uri} permanent
+}
+
+http://{$CMS_DOMAIN} {
+	redir https://{$CMS_DOMAIN}:{$CADDY_HTTPS_PORT}{uri} permanent
+}
+
 # Public site
 {$FRONTEND_DOMAIN} {
 	encode zstd gzip

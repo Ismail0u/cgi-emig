@@ -18,7 +18,9 @@ services:
     networks: [internal]
 
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      network: host
     restart: unless-stopped
     env_file: .env
     environment:
@@ -35,7 +37,9 @@ services:
 
   # Publishes pages whose go-live date has passed (Wagtail's scheduled publishing).
   scheduler:
-    build: ./backend
+    build:
+      context: ./backend
+      network: host
     restart: unless-stopped
     env_file: .env
     environment:
@@ -48,7 +52,11 @@ services:
     networks: [internal]
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      network: host
+      args:
+        SITE_URL: https://${FRONTEND_DOMAIN}
     restart: unless-stopped
     environment:
       CMS_API_URL: http://backend:8000/api/v2
@@ -63,11 +71,12 @@ services:
     image: caddy:2-alpine
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "443:443"
+      - "${CADDY_HTTP_PORT:-80}:80"
+      - "${CADDY_HTTPS_PORT:-443}:443"
     environment:
       FRONTEND_DOMAIN: ${FRONTEND_DOMAIN:?set FRONTEND_DOMAIN in .env}
       CMS_DOMAIN: ${CMS_DOMAIN:?set CMS_DOMAIN in .env}
+      CADDY_HTTPS_PORT: ${CADDY_HTTPS_PORT:-443}
     volumes:
       - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
       - media:/srv/media:ro
