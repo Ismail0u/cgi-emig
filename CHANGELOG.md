@@ -6,6 +6,12 @@ versioning: [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added (phase 3)
+- Fixed Wagtail `find` redirects in the Next.js API client, used host DNS for image package
+  installs, and made Caddy redirects honor the configured HTTPS host port.
+- Refreshed the editorial UI with self-hosted Space Grotesk and Manrope, CMS-only media,
+  active accessible navigation, and published-content-aware homepage sections and actions.
+- Generate `robots.txt` at runtime so its sitemap URL uses the configured deployment origin.
+- Pass the public `SITE_URL` into the Next.js build so static canonical and sitemap URLs match it.
 - M3: sitemap and robots rules, Organization/Event JSON-LD, default social share image, and
   noindex 404 metadata.
 - M2: internal contact endpoint with shared-secret protection, validation, honeypot, rate
