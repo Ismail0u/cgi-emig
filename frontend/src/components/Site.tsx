@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Navigation } from "@/components/Navigation";
 import { getNavigationPaths, getSiteSettings } from "@/lib/api";
 import { CONTACT_PATH, FOOTER_NAV, MAIN_NAV, visible } from "@/lib/nav";
 import { safe } from "./ui";
@@ -10,25 +11,17 @@ async function livePaths(): Promise<Set<string>> {
 }
 
 export async function SiteHeader() {
-  const live = await livePaths();
+  const [paths, settings] = await Promise.all([
+    safe(getNavigationPaths(), new Map<string, string>()),
+    safe(getSiteSettings(), null),
+  ]);
+  const live = new Set(paths.keys());
   const items = visible(MAIN_NAV, live);
-  const hasContact = live.has(CONTACT_PATH);
-  const links = (
-    <ul>
-      {items.map((item) => (
-        <li key={item.path}>
-          <Link href={`/${item.path}`}>{item.label}</Link>
-        </li>
-      ))}
-      {hasContact ? (
-        <li>
-          <Link className="btn" href={`/${CONTACT_PATH}`}>
-            Contact
-          </Link>
-        </li>
-      ) : null}
-    </ul>
-  );
+  const contactHref = live.has(CONTACT_PATH)
+    ? `/${CONTACT_PATH}`
+    : settings?.email
+      ? `mailto:${settings.email}`
+      : undefined;
   return (
     <header className="site-header">
       <div className="container site-header__bar">
@@ -39,13 +32,11 @@ export async function SiteHeader() {
             <span>EMIG · Niamey</span>
           </span>
         </Link>
-        <nav className="nav-desktop" aria-label="Navigation principale">
-          {links}
-        </nav>
-        <details className="nav-mobile">
-          <summary>Menu</summary>
-          <nav aria-label="Navigation principale (mobile)">{links}</nav>
-        </details>
+        <Navigation
+          items={items}
+          contactHref={contactHref}
+          contactLabel={live.has(CONTACT_PATH) ? "Contact" : "Nous écrire"}
+        />
       </div>
     </header>
   );

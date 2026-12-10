@@ -51,18 +51,30 @@ interface FetchOptions {
 
 async function fetchJson(path: string, opts: FetchOptions): Promise<unknown> {
   const url = `${cmsApiUrl()}${path}`;
-  let response: Response;
-  try {
-    response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      ...(opts.noStore
-        ? { cache: "no-store" as const }
-        : { next: { tags: opts.tags, revalidate: opts.revalidate ?? DEFAULT_REVALIDATE_SECONDS } }),
-    });
-  } catch (cause) {
-    throw new ApiError(`CMS unreachable: ${String(cause)}`, null, url);
+  let response: Response | undefined;
+  let target = url;
+  for (let redirectCount = 0; redirectCount <= 5; redirectCount += 1) {
+    try {
+      response = await fetch(target, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        redirect: "manual",
+        ...(opts.noStore
+          ? { cache: "no-store" as const }
+          : { next: { tags: opts.tags, revalidate: opts.revalidate ?? DEFAULT_REVALIDATE_SECONDS } }),
+      });
+    } catch (cause) {
+      throw new ApiError(`CMS unreachable: ${String(cause)}`, null, target);
+    }
+    if (![301, 302, 303, 307, 308].includes(response.status)) break;
+    const location = response.headers.get("location");
+    if (!location) break;
+    if (redirectCount === 5) break;
+    const cmsApi = new URL(cmsApiUrl());
+    const redirected = new URL(location, cmsApi);
+    target = new URL(`${redirected.pathname}${redirected.search}`, cmsApi).href;
   }
+  if (!response) throw new ApiError("CMS answered without a response", null, url);
   if (!response.ok) throw new ApiError(`CMS answered ${response.status}`, response.status, url);
   return response.json();
 }
