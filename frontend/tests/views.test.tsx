@@ -20,12 +20,17 @@ async function html(node: ReactNode): Promise<string> {
   return renderToStaticMarkup(<>{node}</>);
 }
 
-const { connection } = vi.hoisted(() => ({ connection: vi.fn(async () => {}) }));
+const { connection, pathname } = vi.hoisted(() => ({
+  connection: vi.fn(async () => {}),
+  pathname: vi.fn(() => "/"),
+}));
 vi.mock("next/server", () => ({ connection }));
+vi.mock("next/navigation", () => ({ usePathname: pathname }));
 
 afterEach(() => {
   vi.unstubAllGlobals();
   connection.mockClear();
+  pathname.mockReturnValue("/");
 });
 
 describe("every page type renders from real backend payloads", () => {
@@ -149,6 +154,13 @@ describe("navigation reflects live content (reduced V1 emerges from the CMS)", (
     expect(out).toContain('href="/contact"');
     expect(out).not.toContain('href="/projets"');
     expect(out).not.toContain('href="/actualites"');
+  });
+
+  it("marks the current page and its parent in both navigation menus", async () => {
+    pathname.mockReturnValue("/le-club/bureau");
+    stubCms({ "list-nav": nav(["le-club", "cellule-innovation", "lerm-azimut-cgi"]) });
+    const out = await html(await SiteHeader());
+    expect(out.match(/aria-current="page"/g) ?? []).toHaveLength(2);
   });
 
   it("falls back to the brand alone when the CMS is down", async () => {

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
+const fonts = readFileSync(new URL("../src/styles/fonts.css", import.meta.url), "utf8");
 const color = (name: string): string => {
   const match = css.match(new RegExp(`--c-${name}:\\s*(#[0-9a-fA-F]{6})`));
   if (!match?.[1]) throw new Error(`missing token --c-${name}`);
@@ -34,6 +35,17 @@ describe("WCAG 2.2 AA contrast of the design tokens", () => {
     ["white", "ink", 4.5],
   ])("%s on %s is at least %s:1", (fg, bg, min) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(min);
+  });
+
+  describe("self-hosted type system", () => {
+    it("loads both variable families locally, including Latin Extended glyphs", () => {
+      expect(fonts).toContain('font-family: "Manrope"');
+      expect(fonts).toContain('font-family: "Space Grotesk"');
+      expect(fonts).toContain('font-weight: 200 800');
+      expect(fonts).toContain('font-weight: 300 700');
+      expect(fonts).toContain("unicode-range: U+0100");
+      expect(fonts).not.toContain("fonts.googleapis.com");
+    });
   });
 
   it("keeps orange to non-text use: it passes 3:1 on paper (graphics) but not 4.5:1", () => {

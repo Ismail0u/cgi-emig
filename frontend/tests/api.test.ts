@@ -103,6 +103,21 @@ describe("api client", () => {
     expect(init.next).toBeUndefined();
   });
 
+  it("rewrites Wagtail find redirects to the private CMS origin", async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        new Response(null, {
+          status: 302,
+          headers: { location: "http://cms.localhost/api/v2/pages/4/?" },
+        }),
+      )
+      .mockResolvedValueOnce(reply(fixture("page-about")));
+    const page = await getPageByPath("le-club");
+    expect(page.title).toBe("Le Club");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1]?.[0]).toBe("http://cms.test/api/v2/pages/4/");
+  });
+
   it("raises ApiError with the status on HTTP failure", async () => {
     fetchMock.mockResolvedValue(reply({ message: "not found" }, 404));
     await expect(getPageByPath("nope")).rejects.toMatchObject({ status: 404 });
