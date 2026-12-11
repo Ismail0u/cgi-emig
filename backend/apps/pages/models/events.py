@@ -62,6 +62,7 @@ class EventPage(BasePage):
     )
     location = models.CharField("Lieu", max_length=200, blank=True)
     capacity = models.PositiveSmallIntegerField("Nombre de places", null=True, blank=True)
+    registration_url = models.URLField("Lien d'inscription", blank=True)
     summary = models.CharField("Résumé", max_length=200, blank=True)
     host_partner = models.ForeignKey(
         "core.Partner",
@@ -88,6 +89,7 @@ class EventPage(BasePage):
                 FieldPanel("end_datetime"),
                 FieldPanel("location"),
                 FieldPanel("capacity"),
+                FieldPanel("registration_url"),
             ],
             heading="Date et lieu",
         ),
@@ -104,6 +106,7 @@ class EventPage(BasePage):
         APIField("has_time"),
         APIField("location"),
         APIField("capacity"),
+        APIField("registration_url"),
         APIField("summary"),
         APIField("host_partner_public"),
         APIField("body"),

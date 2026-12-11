@@ -34,6 +34,7 @@ class NewsPage(BasePage):
     date = models.DateField("Date", default=timezone.localdate)
     category = models.CharField("Catégorie", max_length=12, choices=NewsCategory.choices)
     summary = models.CharField("Résumé", max_length=200)
+    featured = models.BooleanField("Actualité importante", default=False)
     cover_image = models.ForeignKey(
         "wagtailimages.Image",
         null=True,
@@ -60,6 +61,7 @@ class NewsPage(BasePage):
         FieldPanel("date"),
         FieldPanel("category"),
         FieldPanel("summary"),
+        FieldPanel("featured"),
         MultiFieldPanel(
             [FieldPanel("cover_image"), FieldPanel("cover_alt"), FieldPanel("cover_decorative")],
             heading="Image de couverture",
@@ -71,6 +73,7 @@ class NewsPage(BasePage):
         APIField("date"),
         APIField("category"),
         APIField("summary"),
+        APIField("featured"),
         APIField("cover_image", serializer=COVER),
         APIField("cover_alt"),
         APIField("cover_decorative"),

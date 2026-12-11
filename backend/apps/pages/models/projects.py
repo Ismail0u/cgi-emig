@@ -49,6 +49,10 @@ SELECTED_OR_LATER = {
 
 class ProjectPage(BasePage):
     summary = models.CharField("Résumé", max_length=240)
+    problem = models.TextField("Problématique", blank=True)
+    objectives = models.TextField("Objectifs", blank=True)
+    technologies = models.TextField("Technologies et outils", blank=True)
+    results = models.TextField("Résultats et livrables", blank=True)
     status = models.CharField(
         "Statut", max_length=12, choices=ProjectStatus.choices, default=ProjectStatus.IDEA
     )
@@ -72,6 +76,10 @@ class ProjectPage(BasePage):
     subpage_types: list[str] = []
     content_panels = Page.content_panels + [
         FieldPanel("summary"),
+        FieldPanel("problem"),
+        FieldPanel("objectives"),
+        FieldPanel("technologies"),
+        FieldPanel("results"),
         FieldPanel("status"),
         FieldPanel("domain"),
         FieldPanel("call_edition"),
@@ -84,6 +92,10 @@ class ProjectPage(BasePage):
     ]
     api_fields = BasePage.api_fields + [
         APIField("summary"),
+        APIField("problem"),
+        APIField("objectives"),
+        APIField("technologies"),
+        APIField("results"),
         APIField("status"),
         APIField("domain"),
         APIField("call_edition"),
