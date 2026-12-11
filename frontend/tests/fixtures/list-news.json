@@ -24,6 +24,7 @@
       "date": "2026-12-05",
       "category": "CLUB",
       "summary": "Résumé de test",
+      "featured": true,
       "cover_image": {
         "src": "http://localhost:8000/media/images/test.width-1440.format-webp.webp",
         "width": 1440,

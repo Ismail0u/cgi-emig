@@ -32,6 +32,7 @@
   "has_time": true,
   "location": "Niamey",
   "capacity": null,
+  "registration_url": "",
   "summary": "",
   "host_partner_public": {
     "id": 1,

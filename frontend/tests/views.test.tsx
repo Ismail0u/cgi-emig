@@ -76,7 +76,7 @@ describe("contact form", () => {
 describe("404 page", () => {
   it("offers a clear return link", async () => {
     const out = await html(<NotFound />);
-    expect(out).toContain("Cette page n'existe pas");
+    expect(out).toContain("Cette page n&#x27;existe pas");
     expect(out).toContain('href="/"');
   });
 });
