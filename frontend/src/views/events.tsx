@@ -56,6 +56,16 @@ export function EventView({ page }: { page: PageOf<"pages.EventPage"> }) {
               <Fact label="Lieu" value={page.location} />
               <Fact label="Structure hôte" value={page.host_partner_public?.name} />
               <Fact label="Places" value={page.capacity} />
+              {page.registration_url ? (
+                <>
+                  <dt>Inscription</dt>
+                  <dd>
+                    <a href={page.registration_url} rel="noopener noreferrer" target="_blank">
+                      S&apos;inscrire
+                    </a>
+                  </dd>
+                </>
+              ) : null}
             </dl>
           </aside>
         </div>

@@ -58,6 +58,7 @@ export function NewsRows({ items, level: Title = "h3" }: { items: NewsPage[]; le
             <div>
               <div className="row__meta">
                 <span className="tag">{newsCategoryLabel[item.category]}</span>
+                {item.featured ? <span className="tag tag--strong">À la une</span> : null}
               </div>
               <Title className="row__title">
                 <Link href={`/${item.html_path}`}>{item.title}</Link>

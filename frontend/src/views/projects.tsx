@@ -63,6 +63,14 @@ export function ProjectView({ page }: { page: PageOf<"pages.ProjectPage"> }) {
             </dl>
           </aside>
         </div>
+        {page.problem || page.objectives || page.technologies || page.results ? (
+          <dl className="project-details">
+            <Fact label="Problématique" value={page.problem} />
+            <Fact label="Objectifs" value={page.objectives} />
+            <Fact label="Technologies et outils" value={page.technologies} />
+            <Fact label="Résultats et livrables" value={page.results} />
+          </dl>
+        ) : null}
       </div>
     </>
   );

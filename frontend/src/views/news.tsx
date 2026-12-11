@@ -4,6 +4,7 @@ import { Breadcrumbs, EmptyState, Img, PageHeader, safe } from "@/components/ui"
 import { getPages } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { newsCategoryLabel } from "@/lib/labels";
+import { canonicalUrl } from "@/lib/seo";
 import type { PageOf } from "@/lib/schemas";
 import { NewsRows } from "./lists";
 
@@ -34,6 +35,13 @@ export function NewsView({ page }: { page: PageOf<"pages.NewsPage"> }) {
       </PageHeader>
       <div className="container page-body">
         <article>
+          <p className="news-share">
+            <a
+              href={`mailto:?subject=${encodeURIComponent(page.title)}&body=${encodeURIComponent(canonicalUrl(page.html_path))}`}
+            >
+              Partager par e-mail
+            </a>
+          </p>
           {page.cover_image ? (
             <div className="cover">
               <Img
