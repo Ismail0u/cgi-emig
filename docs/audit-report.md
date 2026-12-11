@@ -131,6 +131,28 @@ Not verified:
 - Bureau publication approval.
 - Photograph consent.
 
+## 10 December 2026 — public V1 validation
+
+Published after live verification:
+
+- The homepage.
+- The Le Club, CI-CGI and LERM AZIMUT-CGI pages.
+- The Actualités, Événements, Projets, Partenaires, Ressources and Contact index pages.
+
+These Community indexes show explicit empty states where no Bureau-validated content exists.
+The following remain drafts: two tentative events, Bureau and commission pages, legal content,
+and all identifiable media pending consent.
+
+Executed:
+
+- Backend: 53 tests passed and 1 skipped.
+- Frontend: 114 tests passed.
+- Frontend lint and strict TypeScript check passed.
+- Django migration check passed; migrations `0004` and `0005` were applied without data deletion.
+- Public routes and sitemap entries returned 200 for the homepage and all published Community indexes.
+- Mobile browser check at 390 px found no horizontal overflow and no console error.
+- PostgreSQL remained healthy and all Docker volumes were preserved.
+
 ## M4 readiness
 
 **Partially ready.**

@@ -5,6 +5,14 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (phase 4)
+- Published the verified homepage and public Community index pages without inventing
+  news, events, projects, partners or resources.
+- Added editorial project fields for the problem, objectives, technologies and results,
+  plus featured news and HTTPS event registration links.
+- Added additive Wagtail migrations `0004_project_editorial_fields` and
+  `0005_community_editorial_fields`.
+
 ### Added (phase 3)
 - Fixed Wagtail `find` redirects in the Next.js API client, used host DNS for image package
   installs, and made Caddy redirects honor the configured HTTPS host port.
