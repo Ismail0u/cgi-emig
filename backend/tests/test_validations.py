@@ -8,6 +8,7 @@ from apps.core.models import Partner, TeamMember
 from apps.pages.models import (
     CommissionPage,
     EventPage,
+    HomePage,
     InitiativePage,
     NewsPage,
     ProjectPage,
@@ -68,6 +69,19 @@ def test_news_cover_requires_alt_text():
         cover_image_id=1,
         cover_alt="Photo de l'AG",
     ).clean()
+
+
+def test_homepage_image_requires_publication_consent():
+    page = HomePage(title="Accueil", slug="accueil", hero_image_id=1)
+    with pytest.raises(ValidationError) as exc:
+        page.clean()
+    assert "hero_image_consent" in exc.value.message_dict
+    page.hero_image_consent = True
+    with pytest.raises(ValidationError) as exc:
+        page.clean()
+    assert "hero_image_alt" in exc.value.message_dict
+    page.hero_image_alt = "Un atelier avec un centre d’usinage."
+    page.clean()
     NewsPage(
         title="N", slug="n", category="CLUB", summary="s", cover_image_id=1, cover_decorative=True
     ).clean()

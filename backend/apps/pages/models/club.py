@@ -26,6 +26,12 @@ class HomePage(BasePage):
         related_name="+",
         verbose_name="Image principale",
     )
+    hero_image_consent = models.BooleanField(
+        "Consentement de publication de l’image obtenu",
+        default=False,
+        help_text="Obligatoire si l’image montre une personne identifiable.",
+    )
+    hero_image_alt = models.CharField("Texte alternatif de l’image", max_length=200, blank=True)
 
     max_count = 1
     parent_page_types = ["wagtailcore.Page"]
@@ -33,15 +39,27 @@ class HomePage(BasePage):
         FieldPanel("tagline"),
         FieldPanel("intro"),
         FieldPanel("hero_image"),
+        FieldPanel("hero_image_consent"),
+        FieldPanel("hero_image_alt"),
     ]
     api_fields = BasePage.api_fields + [
         APIField("tagline"),
         APIField("intro"),
         APIField("hero_image", serializer=COVER),
+        APIField("hero_image_alt"),
     ]
 
     class Meta:
         verbose_name = "Accueil"
+
+    def clean(self) -> None:
+        super().clean()
+        if self.hero_image_id and not self.hero_image_consent:
+            raise ValidationError(
+                {"hero_image_consent": "Confirmez le consentement avant de publier cette image."}
+            )
+        if self.hero_image_id and not self.hero_image_alt.strip():
+            raise ValidationError({"hero_image_alt": "Décrivez l’image dans un texte alternatif."})
 
 
 class AboutPage(BasePage):
