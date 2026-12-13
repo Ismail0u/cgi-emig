@@ -5,6 +5,13 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (homepage hero)
+- Rebuilt the homepage hero as a responsive 45/55 editorial split with the requested club
+  statement, factual CMS introduction and two clear calls to action.
+- Added an original, explicitly labelled engineering-workshop illustration as the temporary
+  visual; supplied identifiable people are not published without recorded consent.
+- Wagtail now requires consent and alternative text before a homepage image can be saved.
+
 ### Added (phase 4)
 - Published the verified homepage and public Community index pages without inventing
   news, events, projects, partners or resources.
