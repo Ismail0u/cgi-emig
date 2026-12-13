@@ -44,6 +44,11 @@ describe("CMS-driven homepage", () => {
     });
     const out = await html(<HomeView page={page} />);
     expect(out).toContain('src="https://cms.test/media/hero.webp"');
+    expect(out).toContain("Imaginer.");
+    expect(out).toContain("Concevoir.");
+    expect(out).toContain("Transformer.");
+    expect(out).toContain("Découvrir le club");
+    expect(out).toContain("Explorer nos activités");
     expect(out).toContain("LERM AZIMUT-CGI");
     expect(out).toContain("Aucun événement à venir");
     expect(out).toContain("Aucun projet publié");
@@ -57,6 +62,7 @@ describe("CMS-driven homepage", () => {
     const out = await html(<HomeView page={fixture("page-home") as HomePage} />);
     expect(out).toContain("Partenaires");
     expect(out).toContain("Structure de test");
-    expect(out).toContain('class="hero__visual"');
+    expect(out).toContain('src="/images/hero-industrial-workshop.svg"');
+    expect(out).toContain("Illustration · atelier d’ingénierie");
   });
 });
