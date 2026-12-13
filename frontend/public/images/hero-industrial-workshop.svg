@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1400" viewBox="0 0 1600 1400" role="img" aria-labelledby="title description">
+  <title id="title">Illustration d’un atelier de génie industriel</title>
+  <desc id="description">Un centre d’usinage, un bras robotisé et un établi dans un atelier technique contemporain. Illustration originale, non photographique.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#d7e0e4"/>
+      <stop offset="1" stop-color="#91a5ad"/>
+    </linearGradient>
+    <linearGradient id="machine" x2="1" y2="1">
+      <stop stop-color="#526a77"/>
+      <stop offset=".52" stop-color="#263d4c"/>
+      <stop offset="1" stop-color="#152a3a"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#87bdc5"/>
+      <stop offset=".55" stop-color="#315f70"/>
+      <stop offset="1" stop-color="#1b3444"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#536772"/>
+      <stop offset="1" stop-color="#253643"/>
+    </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#edf2ef" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <path fill="#14283a" d="M0 0h1600v1400H0z"/>
+  <path fill="url(#wall)" d="M0 0h1600v840H0z"/>
+  <path fill="#344b57" d="M0 0h1600v66H0z"/>
+  <path fill="#263d4b" d="M0 66h1600v24H0z"/>
+  <path fill="#718891" d="M70 100h14v650H70zm370 0h14v650h-14zm370 0h14v650h-14zm370 0h14v650h-14zm370 0h14v650h-14z"/>
+  <path fill="#344d5a" d="M0 284h1600v18H0zm0 260h1600v18H0z"/>
+  <path fill="#9eb5b7" d="M100 118h300v148H100zm370 0h300v148H470zm370 0h300v148H840zm370 0h300v148h-300z"/>
+  <path fill="#c8d6d3" d="M114 132h270v120H114zm370 0h270v120H484zm370 0h270v120H854zm370 0h270v120h-270z"/>
+  <path fill="#d88a38" d="M0 740h1600v20H0z"/>
+  <path fill="url(#floor)" d="M0 760h1600v640H0z"/>
+  <path fill="url(#grid)" d="M0 760h1600v640H0z"/>
+  <path fill="#192d3b" d="m0 860 1600-64v604H0z" opacity=".34"/>
+  <g stroke="#d7e0dc" stroke-opacity=".28" stroke-width="4">
+    <path d="m0 1020 1600-90M0 1170l1600-96M250 760l-90 640m410-640-34 640m404-640 32 640m365-640 90 640"/>
+  </g>
+  <g>
+    <path fill="#1b303f" d="M112 360h656v638H112z"/>
+    <path fill="url(#machine)" stroke="#afbec0" stroke-width="12" d="M144 326h600v600H144z"/>
+    <path fill="#1a2c39" stroke="#9eb2b5" stroke-width="14" d="M198 400h362v360H198z"/>
+    <path fill="url(#glass)" d="M220 422h318v315H220z"/>
+    <path fill="#d6e0d9" d="M210 404h22v348h-22zm318 0h20v348h-20z"/>
+    <path fill="#e1a34b" d="M573 400h42v360h-42z"/>
+    <path fill="#172a38" d="M625 412h90v330h-90z"/>
+    <path fill="#91a5a8" d="M648 454h44v8h-44zm0 24h44v8h-44zm0 24h44v8h-44z"/>
+    <path fill="#243947" d="M156 778h572v100H156z"/>
+    <path fill="#667d86" d="M175 792h538v38H175z"/>
+    <path fill="#142633" d="M186 906h46v104h-46zm476 0h46v104h-46z"/>
+    <path fill="#d88936" d="M584 814h62v18h-62z"/>
+    <circle cx="681" cy="809" r="8" fill="#c5d6d1"/>
+    <path fill="#203744" d="M278 852h260v45H278z"/>
+    <path fill="#d7e0dc" d="M304 861h206v8H304zm0 17h140v7H304z"/>
+    <path fill="#c5782c" d="M330 332h218v34H330z"/>
+    <text x="346" y="357" fill="#fff" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="3">USINAGE</text>
+  </g>
+  <g>
+    <path fill="#182c3a" d="M1050 1018h400v54h-400z"/>
+    <path fill="#435b65" d="M1092 1068h24v194h-24zm294 0h24v194h-24z"/>
+    <path fill="#d38a39" d="M1040 998h420v32h-420z"/>
+    <path fill="#71838a" d="M1150 974h200v24h-200z"/>
+    <path fill="#1a2c39" d="M1246 963h16v-88h-16z"/>
+    <path fill="#d88936" stroke="#9f5925" stroke-width="8" d="m1252 878-102-88 38-42 102 83z"/>
+    <circle cx="1170" cy="770" r="52" fill="#d88936" stroke="#9f5925" stroke-width="10"/>
+    <path fill="#e5a84e" stroke="#9f5925" stroke-width="8" d="m1174 738 90-130 54 28-91 132z"/>
+    <circle cx="1290" cy="624" r="48" fill="#d88936" stroke="#9f5925" stroke-width="10"/>
+    <path fill="#e2a04a" stroke="#9f5925" stroke-width="8" d="m1314 602 96-70 30 42-91 82z"/>
+    <circle cx="1420" cy="548" r="35" fill="#d88936" stroke="#9f5925" stroke-width="9"/>
+    <path fill="#233946" d="m1444 540 82-20-9 24-74 25z"/>
+    <path fill="#cbd7d1" d="M1503 535h46v10h-46z"/>
+    <path fill="#e6b15d" d="M1080 940h118v20h-118z"/>
+  </g>
+  <g>
+    <path fill="#223947" d="M782 970h230v212H782z"/>
+    <path fill="#b5c3c0" d="M806 994h182v28H806z"/>
+    <path fill="#d98a39" d="M806 1040h182v14H806z"/>
+    <circle cx="855" cy="1100" r="26" fill="#738992"/>
+    <circle cx="855" cy="1100" r="10" fill="#213744"/>
+    <path fill="#789198" d="M916 1074h52v10h-52zm0 22h52v10h-52zm0 22h52v10h-52z"/>
+  </g>
+  <path fill="#e19a43" d="M0 1290h1600v18H0z"/>
+  <path fill="#dce4df" d="M90 1340h710v8H90zm0 20h380v6H90z"/>
+  <text x="90" y="1310" fill="#f3f5ef" font-family="sans-serif" font-size="18" letter-spacing="4">CONCEVOIR · EXPÉRIMENTER · INNOVER</text>
+</svg>

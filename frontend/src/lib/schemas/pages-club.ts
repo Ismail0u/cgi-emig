@@ -10,6 +10,7 @@ export const homePageSchema = z.object({
   tagline: z.string(),
   intro: z.string(),
   hero_image: responsiveImageSchema,
+  hero_image_alt: z.string(),
 });
 export const aboutPageSchema = z.object({ ...pageBase, body: bodySchema });
 export const bureauPageSchema = z.object(withIntro);

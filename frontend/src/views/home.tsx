@@ -6,11 +6,6 @@ import { organizationJsonLd } from "@/lib/seo";
 import type { PageOf } from "@/lib/schemas";
 import { EventRows, NewsRows } from "./lists";
 
-function mottoWords(motto: string): string[] {
-  const words = motto.split(/\s*[–—-]\s*/).filter(Boolean);
-  return words.length > 0 ? words : ["Innovation", "Rigueur", "Performance"];
-}
-
 function ActionLink({ href, label, className }: { href: string; label: string; className: string }) {
   return href.startsWith("mailto:") ? (
     <a className={className} href={href}>{label}</a>
@@ -31,7 +26,6 @@ export async function HomeView({ page }: { page: PageOf<"pages.HomePage"> }) {
   ]);
   const live = new Set(paths.keys());
   const upcoming = events.filter((event) => isUpcoming(event.start_datetime) && event.status !== "DONE");
-  const words = mottoWords(page.tagline || settings?.motto || "");
   const contactHref = live.has("contact") ? "/contact" : settings?.email ? `mailto:${settings.email}` : null;
   const clubHref = live.has("le-club") ? "/le-club" : null;
 
@@ -44,34 +38,45 @@ export async function HomeView({ page }: { page: PageOf<"pages.HomePage"> }) {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero__grid">
           <div className="hero__copy">
-            <p className="eyebrow">Club Génie Industriel · EMIG · Niamey</p>
+            <p className="hero__eyebrow">Club Génie Industriel · EMIG</p>
             <h1 className="hero__title" id="hero-title">
-              {words.map((word) => <span key={word}>{word}</span>)}
+              <span>Imaginer.</span>
+              <span>Concevoir.</span>
+              <span>Transformer.</span>
             </h1>
-          </div>
-          <div className="hero__aside">
-            {page.intro ? <p className="hero__intro">{page.intro}</p> : null}
-            <div className="btn-row">
+            <p className="hero__intro">
+              {page.intro ||
+                "Association des élèves du domaine industriel de l’EMIG, à Niamey."}
+            </p>
+            <div className="btn-row hero__actions">
               {clubHref ? <Link className="btn" href={clubHref}>Découvrir le club</Link> : null}
-              {contactHref ? (
-                <ActionLink
-                  className="btn btn--ghost"
-                  href={contactHref}
-                  label={live.has("contact") ? "Nous contacter" : "Écrire au Bureau"}
-                />
-              ) : null}
-            </div>
-            <div className="hero__art">
-              {page.hero_image ? (
-                <Img className="hero__image" image={page.hero_image} alt="" priority />
-              ) : (
-                <div className="hero__visual" aria-hidden="true">
-                  <span className="hero__visual-mark">CGI</span>
-                  <span className="hero__visual-label">EMIG · Niamey</span>
-                </div>
-              )}
+              <a className="btn btn--ghost" href="#agenda">Explorer nos activités</a>
             </div>
           </div>
+          <figure className="hero__media">
+            {page.hero_image ? (
+              <Img
+                className="hero__image"
+                image={page.hero_image}
+                alt={page.hero_image_alt}
+                priority
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element -- original, lightweight SVG illustration
+              <img
+                className="hero__image"
+                src="/images/hero-industrial-workshop.svg"
+                alt="Illustration d’un atelier de génie industriel avec un centre d’usinage et un bras robotisé."
+                width="1600"
+                height="1400"
+                fetchPriority="high"
+                decoding="async"
+              />
+            )}
+            <figcaption className="hero__media-label">
+              {page.hero_image ? "Génie industriel · EMIG" : "Illustration · atelier d’ingénierie"}
+            </figcaption>
+          </figure>
         </div>
       </section>
 
