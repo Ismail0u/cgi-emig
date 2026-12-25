@@ -5,8 +5,9 @@
 Source code of the official website of the **Club Génie Industriel (CGI)** of the École des Mines,
 de l'Industrie et de la Géologie (EMIG), Niamey, Niger. Motto: *Innovation – Rigueur – Performance*.
 
-**Status:** phase 2 (design system, pages, preview, revalidation). Content is drafted from the
-club's documents and stays unpublished until the Bureau validates it; see [`CHANGELOG.md`](CHANGELOG.md).
+**Status:** M1–M6 implementation is present in the repository. Real content remains subject to
+Bureau validation. Clearly marked demonstration content can be loaded only for local or
+preproduction presentation; see [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 | Part | Technology |
 |---|---|
@@ -26,7 +27,9 @@ and EMIG are **excluded** from the license ([`TRADEMARKS.md`](TRADEMARKS.md)).
 Code source du site officiel du **Club Génie Industriel (CGI)** de l'École des Mines, de
 l'Industrie et de la Géologie (EMIG), à Niamey. Devise : *Innovation – Rigueur – Performance*.
 
-**État :** phase 2 (design system, pages, prévisualisation, revalidation). Les textes sont des brouillons tirés des documents du club, non publiés tant que le Bureau ne les valide pas.
+**État :** les implémentations M1 à M6 sont présentes dans le dépôt. Les textes réels restent des
+brouillons jusqu'à validation du Bureau. Les données de démonstration sont identifiées `[DÉMO]`
+et peuvent être chargées ou retirées via `seed_demo_data`; voir [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 Le backend (Wagtail) est la source de vérité du contenu et expose une API publique en lecture
 seule ; le frontend (Next.js) la présente. L'interface est en français ; le code, les commits et la

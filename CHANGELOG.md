@@ -5,6 +5,15 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (demo content and deployment)
+- Added `seed_demo_data` to load clearly marked, non-indexed presentation data for events,
+  projects, news and generic partners. The command is idempotent and supports `--unseed`.
+- Added optional S3/R2 media storage and shared Redis contact-rate-limit cache configuration.
+- Added SMTP environment support for contact notifications.
+- Added the real milestone roadmap and a complete deployment guide.
+- Recorded Vercel, Render, Neon/alternative Supabase, Cloudflare R2 and Firebase evaluation in
+  ADR 0008.
+
 ### Changed (homepage hero)
 - Rebuilt the homepage hero as a responsive 45/55 editorial split with the requested club
   statement, factual CMS introduction and two clear calls to action.
