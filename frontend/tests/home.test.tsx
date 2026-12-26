@@ -43,10 +43,12 @@ describe("CMS-driven homepage", () => {
       "list-partners": empty,
     });
     const out = await html(<HomeView page={page} />);
-    expect(out).toContain('src="https://cms.test/media/hero.webp"');
-    expect(out).toContain("Imaginer.");
-    expect(out).toContain("Concevoir.");
-    expect(out).toContain("Transformer.");
+    expect(out).toContain('src="/images/hero-conference.webp"');
+    expect(out).toContain('src="/images/hero-workshop.webp"');
+    expect(out).toContain('src="/images/hero-innovation.webp"');
+    expect(out).toContain("Innovation");
+    expect(out).toContain("Rigueur");
+    expect(out).toContain("Performance");
     expect(out).toContain("Découvrir le club");
     expect(out).toContain("Explorer nos activités");
     expect(out).toContain("LERM AZIMUT-CGI");
@@ -58,11 +60,27 @@ describe("CMS-driven homepage", () => {
   });
 
   it("shows partner names only from the public CMS response", async () => {
-    stubCms({ "list-partners": fixture("list-partners") });
+    const partners = fixture("list-partners") as { items: Array<Record<string, unknown>> };
+    stubCms({
+      "list-partners": {
+        ...partners,
+        items: [
+          {
+            ...partners.items[0],
+            logo: {
+              url: "https://cms.test/media/partner.webp",
+              full_url: "https://cms.test/media/partner.webp",
+              width: 320,
+              height: 160,
+              alt: "",
+            },
+          },
+        ],
+      },
+    });
     const out = await html(<HomeView page={fixture("page-home") as HomePage} />);
-    expect(out).toContain("Partenaires");
+    expect(out).toContain("partner-marquee");
     expect(out).toContain("Structure de test");
-    expect(out).toContain('src="/images/hero-industrial-workshop.svg"');
-    expect(out).toContain("Illustration · atelier d’ingénierie");
+    expect(out).toContain('src="/images/hero-conference.webp"');
   });
 });

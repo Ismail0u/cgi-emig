@@ -23,6 +23,8 @@ export const partnerSchema = z.object({
   website: z.string(),
   description: z.string(),
   logo: imageSchema,
+  active: z.boolean().default(true),
+  display_order: z.number().int().default(0),
 });
 
 export const siteSettingsSchema = z.object({

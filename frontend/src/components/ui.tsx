@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import type { ResponsiveImage } from "@/lib/schemas";
+import type { Partner } from "@/lib/schemas";
 
 export function PageHeader(props: {
   eyebrow: string;
@@ -128,4 +129,47 @@ export async function safe<T>(promise: Promise<T>, fallback: T): Promise<T> {
     await neverCache();
     return fallback;
   }
+}
+
+export function PartnerMarquee({ partners }: { partners: Partner[] }) {
+  const logos = partners.filter((partner) => partner.logo);
+  if (logos.length === 0) return null;
+  return (
+    <div className="partner-marquee" role="region" aria-label="Partenaires du Club">
+      <div className="partner-marquee__track">
+        {[...logos, ...logos].map((partner, index) => (
+          <div className="partner-marquee__item" key={`${partner.id}-${index}`}>
+            {partner.website ? (
+              <a
+                href={partner.website}
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label={`Voir le site de ${partner.name}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={partner.logo!.full_url ?? partner.logo!.url}
+                  width={partner.logo!.width}
+                  height={partner.logo!.height}
+                  alt={partner.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={partner.logo!.full_url ?? partner.logo!.url}
+                width={partner.logo!.width}
+                height={partner.logo!.height}
+                alt={partner.name}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }

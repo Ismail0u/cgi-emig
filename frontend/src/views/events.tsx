@@ -1,5 +1,5 @@
 import { Stream } from "@/components/Stream";
-import { Breadcrumbs, EmptyState, PageHeader, Section, safe } from "@/components/ui";
+import { Breadcrumbs, EmptyState, Img, PageHeader, Section, safe } from "@/components/ui";
 import { getPages } from "@/lib/api";
 import { formatWhen, isUpcoming } from "@/lib/format";
 import { eventStatusLabel, eventTypeLabel } from "@/lib/labels";
@@ -44,6 +44,15 @@ export function EventView({ page }: { page: PageOf<"pages.EventPage"> }) {
         <Breadcrumbs items={[{ label: "Événements", href: "/evenements" }, { label: page.title }]} />
       </PageHeader>
       <div className="container page-body">
+        {page.cover_image ? (
+          <div className="cover">
+            <Img
+              image={page.cover_image}
+              alt={page.cover_decorative ? "" : page.cover_alt}
+              priority
+            />
+          </div>
+        ) : null}
         <div className="split">
           <Stream blocks={page.body} />
           <aside className="aside-box" aria-label="Informations pratiques">

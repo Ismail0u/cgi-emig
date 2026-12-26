@@ -38,6 +38,9 @@ export const eventPageSchema = z.object({
   registration_url: z.union([z.literal(""), z.url()]),
   summary: z.string(),
   host_partner_public: z.object({ id: z.number().int(), name: z.string() }).nullable(),
+  cover_image: responsiveImageSchema.optional().default(null),
+  cover_alt: z.string().optional().default(""),
+  cover_decorative: z.boolean().optional().default(false),
   body: bodySchema,
 });
 

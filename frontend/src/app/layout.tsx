@@ -13,6 +13,7 @@ import "@/styles/components/hero.css";
 import "@/styles/components/initiatives.css";
 import "@/styles/components/lists.css";
 import "@/styles/components/cards.css";
+import "@/styles/components/partners.css";
 import "@/styles/components/prose.css";
 import "@/styles/components/states.css";
 

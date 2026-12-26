@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptyState, Img, Section, safe } from "@/components/ui";
+import { EmptyState, Img, PartnerMarquee, Section, safe } from "@/components/ui";
 import { getNavigationPaths, getPages, getPartners, getSiteSettings } from "@/lib/api";
 import { isUpcoming } from "@/lib/format";
 import { organizationJsonLd } from "@/lib/seo";
@@ -40,43 +40,36 @@ export async function HomeView({ page }: { page: PageOf<"pages.HomePage"> }) {
           <div className="hero__copy">
             <p className="hero__eyebrow">Club Génie Industriel · EMIG</p>
             <h1 className="hero__title" id="hero-title">
-              <span>Imaginer.</span>
-              <span>Concevoir.</span>
-              <span>Transformer.</span>
+              <span>Innovation</span>
+              <span>Rigueur</span>
+              <span>Performance</span>
             </h1>
             <p className="hero__intro">
               {page.intro ||
-                "Association des élèves du domaine industriel de l’EMIG, à Niamey."}
+                "Le Club réunit les étudiants autour du génie industriel, de l’innovation et de la réalisation de projets techniques au sein de l’EMIG."}
             </p>
             <div className="btn-row hero__actions">
               {clubHref ? <Link className="btn" href={clubHref}>Découvrir le club</Link> : null}
               <a className="btn btn--ghost" href="#agenda">Explorer nos activités</a>
             </div>
           </div>
-          <figure className="hero__media">
-            {page.hero_image ? (
-              <Img
-                className="hero__image"
-                image={page.hero_image}
-                alt={page.hero_image_alt}
-                priority
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element -- original, lightweight SVG illustration
-              <img
-                className="hero__image"
-                src="/images/hero-industrial-workshop.svg"
-                alt="Illustration d’un atelier de génie industriel avec un centre d’usinage et un bras robotisé."
-                width="1600"
-                height="1400"
-                fetchPriority="high"
-                decoding="async"
-              />
-            )}
-            <figcaption className="hero__media-label">
-              {page.hero_image ? "Génie industriel · EMIG" : "Illustration · atelier d’ingénierie"}
-            </figcaption>
-          </figure>
+          <div className="hero__collage" aria-label="Activités du Club Génie Industriel">
+            <figure className="hero__card hero__card--main">
+              {/* eslint-disable-next-line @next/next/no-img-element -- curated static WebP photograph */}
+              <img src="/images/hero-conference.webp" alt="Étudiants réunis lors d'une conférence technique." width="1600" height="1067" fetchPriority="high" />
+              <figcaption>Conférences</figcaption>
+            </figure>
+            <figure className="hero__card hero__card--top">
+              {/* eslint-disable-next-line @next/next/no-img-element -- curated static WebP photograph */}
+              <img src="/images/hero-workshop.webp" alt="Étudiants participant à une activité technique." width="1600" height="900" />
+              <figcaption>Innovation</figcaption>
+            </figure>
+            <figure className="hero__card hero__card--bottom">
+              {/* eslint-disable-next-line @next/next/no-img-element -- curated static WebP photograph */}
+              <img src="/images/hero-innovation.webp" alt="Membres du club réunis autour d'une activité." width="1600" height="900" />
+              <figcaption>Partage</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -116,11 +109,28 @@ export async function HomeView({ page }: { page: PageOf<"pages.HomePage"> }) {
       <Section index="03" title="Projets et réalisations" id="projets"
         moreHref={live.has("projets") ? "/projets" : undefined}>
         {projects.length > 0 ? (
-          <ul className="grid-2">
+          <ul className="editorial-grid">
             {projects.map((project) => (
-              <li className="card" key={project.id}>
-                <h3><Link href={`/${project.html_path}`}>{project.title}</Link></h3>
-                {project.summary ? <p>{project.summary}</p> : null}
+              <li key={project.id}>
+                <article className="editorial-card">
+                  {project.cover_image ? (
+                    <Img
+                      className="editorial-card__image"
+                      image={project.cover_image}
+                      alt={project.cover_decorative ? "" : project.cover_alt}
+                      sizes="(min-width: 48rem) 36rem, 100vw"
+                    />
+                  ) : (
+                    <div className="editorial-card__fallback" aria-hidden="true">
+                      <span>Projet technique</span>
+                    </div>
+                  )}
+                  <div className="editorial-card__body">
+                    <h3><Link href={`/${project.html_path}`}>{project.title}</Link></h3>
+                    {project.summary ? <p>{project.summary}</p> : null}
+                    <Link className="editorial-card__link" href={`/${project.html_path}`}>Découvrir</Link>
+                  </div>
+                </article>
               </li>
             ))}
           </ul>
@@ -140,28 +150,9 @@ export async function HomeView({ page }: { page: PageOf<"pages.HomePage"> }) {
         )}
       </Section>
 
-      {partners.length > 0 ? (
+      {partners.filter((partner) => partner.logo).length > 0 ? (
         <Section index="05" title="Partenaires" id="partenaires">
-          <ul className="partner-list">
-            {partners.map((partner) => (
-              <li className="partner" key={partner.id}>
-                {partner.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- Wagtail supplies the public logo URL and dimensions.
-                  <img
-                    className="partner__logo"
-                    src={partner.logo.full_url ?? partner.logo.url}
-                    width={partner.logo.width}
-                    height={partner.logo.height}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : null}
-                <h3>{partner.name}</h3>
-                {partner.description ? <p>{partner.description}</p> : null}
-              </li>
-            ))}
-          </ul>
+          <PartnerMarquee partners={partners} />
         </Section>
       ) : null}
 

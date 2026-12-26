@@ -16,16 +16,33 @@ export async function ProjectIndexView({ page }: { page: PageOf<"pages.ProjectIn
           <ul className="grid-2">
             {projects.map((p) => (
               <li key={p.id}>
-                <div className="card">
-                  <div className="row__meta">
+                <article className="editorial-card">
+                  {p.cover_image ? (
+                    <Img
+                      className="editorial-card__image"
+                      image={p.cover_image}
+                      alt={p.cover_decorative ? "" : p.cover_alt}
+                      sizes="(min-width: 48rem) 36rem, 100vw"
+                    />
+                  ) : (
+                    <div className="editorial-card__fallback" aria-hidden="true">
+                      <span>{projectDomainLabel[p.domain]}</span>
+                    </div>
+                  )}
+                  <div className="editorial-card__body">
+                    <div className="row__meta">
                     <span className="tag tag--strong">{projectStatusLabel[p.status]}</span>
                     <span>{projectDomainLabel[p.domain]}</span>
+                    </div>
+                    <h2>
+                      <Link href={`/${p.html_path}`}>{p.title}</Link>
+                    </h2>
+                    <p>{p.summary}</p>
+                    <Link className="editorial-card__link" href={`/${p.html_path}`}>
+                      Découvrir
+                    </Link>
                   </div>
-                  <h2>
-                    <Link href={`/${p.html_path}`}>{p.title}</Link>
-                  </h2>
-                  <p>{p.summary}</p>
-                </div>
+                </article>
               </li>
             ))}
           </ul>
