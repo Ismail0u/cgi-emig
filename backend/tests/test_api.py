@@ -97,6 +97,11 @@ def test_site_settings_endpoint_exposes_allow_list_only(site, client):
         "phone_secondary",
         "postal_box",
         "street_address",
+        "facebook_url",
+        "instagram_url",
+        "linkedin_url",
+        "tiktok_url",
+        "youtube_url",
         "current_exercice",
         "default_og_image",
     }
