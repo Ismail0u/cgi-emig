@@ -47,6 +47,8 @@ class Partner(models.Model):
     )
     website = models.URLField("Site web", blank=True, validators=[https_validator])
     description = models.CharField("Description courte", max_length=240, blank=True)
+    active = models.BooleanField("Afficher publiquement", default=True)
+    display_order = models.PositiveSmallIntegerField("Ordre d'affichage", default=0)
 
     panels = [
         FieldPanel("name"),
@@ -56,17 +58,21 @@ class Partner(models.Model):
         FieldPanel("public_mention_consent"),
         FieldPanel("website"),
         FieldPanel("description"),
+        FieldPanel("active"),
+        FieldPanel("display_order"),
     ]
     api_fields = [
         APIField("name"),
         APIField("relation"),
         APIField("website"),
         APIField("description"),
+        APIField("active"),
+        APIField("display_order"),
         APIField("logo", serializer=ImageRenditionField("max-320x160|format-webp")),
     ]
 
     class Meta:
-        ordering = ["name"]
+        ordering = ["display_order", "name"]
         verbose_name = "Partenaire"
         verbose_name_plural = "Partenaires"
 

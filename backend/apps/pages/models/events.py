@@ -11,7 +11,7 @@ from wagtail.fields import StreamField
 from wagtail.models import Page
 
 from ..blocks import BodyStreamBlock
-from .base import BasePage, IntroPage
+from .base import COVER, BasePage, IntroPage
 
 
 class EventIndexPage(IntroPage):
@@ -73,6 +73,16 @@ class EventPage(BasePage):
         verbose_name="Structure hôte",
         help_text="Affichée publiquement seulement lorsque l'événement est confirmé ou réalisé.",
     )
+    cover_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Image de couverture",
+    )
+    cover_alt = models.CharField("Texte alternatif de l'image", max_length=200, blank=True)
+    cover_decorative = models.BooleanField("Image décorative", default=False)
     body = StreamField(BodyStreamBlock(), blank=True)
 
     parent_page_types = ["pages.EventIndexPage"]
@@ -94,6 +104,10 @@ class EventPage(BasePage):
             heading="Date et lieu",
         ),
         FieldPanel("host_partner"),
+        MultiFieldPanel(
+            [FieldPanel("cover_image"), FieldPanel("cover_alt"), FieldPanel("cover_decorative")],
+            heading="Image de couverture",
+        ),
         FieldPanel("summary"),
         FieldPanel("body"),
     ]
@@ -109,6 +123,9 @@ class EventPage(BasePage):
         APIField("registration_url"),
         APIField("summary"),
         APIField("host_partner_public"),
+        APIField("cover_image", serializer=COVER),
+        APIField("cover_alt"),
+        APIField("cover_decorative"),
         APIField("body"),
     ]
 
@@ -138,5 +155,7 @@ class EventPage(BasePage):
             and self.start_datetime > timezone.now()
         ):
             errors["status"] = "Un événement à venir ne peut pas être marqué « Réalisé »."
+        if self.cover_image_id and not self.cover_decorative and not self.cover_alt.strip():
+            errors["cover_alt"] = "Renseignez un texte alternatif ou cochez « décorative »."
         if errors:
             raise ValidationError(errors)

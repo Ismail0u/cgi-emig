@@ -124,6 +124,7 @@ class Command(BaseCommand):
                 agreement_reference="DÉMONSTRATION — aucune collaboration réelle",
                 public_mention_consent=True,
                 description=f"DÉMONSTRATION — {description}",
+                active=False,
             )
             changed += 1
         state = "published demo pages" if options["publish"] else "demo drafts"

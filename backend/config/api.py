@@ -59,7 +59,10 @@ class PartnersAPIViewSet(BaseAPIViewSet):
     name = "partners"
 
     def get_queryset(self):
-        return Partner.objects.filter(public_mention_consent=True)
+        return Partner.objects.filter(
+            public_mention_consent=True,
+            active=True,
+        ).exclude(name__startswith="[DÉMO]")
 
 
 class PagePreviewAPIViewSet(PagesAPIViewSet):
