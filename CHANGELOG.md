@@ -5,6 +5,15 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (compact responsive interface)
+- Reduced vertical spacing across page headers, sections and footers.
+- Kept the desktop three-photo hero collage and replaced the mobile card layout with a CSS
+  fade slideshow of the same three photographs.
+- Simplified the public Club page and added a circular CMS-managed team presentation.
+- Added active/inactive team management and social-network fields to Wagtail settings.
+- Expanded the footer with CGI/EMIG branding, contact information and optional social links.
+- Updated Django to 5.2.20 and corrected the GitHub Actions Ruff and pip-audit configuration.
+
 ### Changed (editorial interface)
 - Replaced the homepage hero with an overlapping three-photo collage on desktop and bottom
   overlay cards on mobile, using optimized WebP copies of the supplied CGI/EMIG photographs.
