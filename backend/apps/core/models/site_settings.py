@@ -18,6 +18,11 @@ class SiteSettings(BaseSiteSetting):
     phone_secondary = models.CharField("Téléphone secondaire", max_length=30, blank=True)
     postal_box = models.CharField("Boîte postale", max_length=60, blank=True)
     street_address = models.CharField("Adresse", max_length=200, blank=True)
+    linkedin_url = models.URLField("LinkedIn", blank=True)
+    youtube_url = models.URLField("YouTube", blank=True)
+    tiktok_url = models.URLField("TikTok", blank=True)
+    facebook_url = models.URLField("Facebook", blank=True)
+    instagram_url = models.URLField("Instagram", blank=True)
     current_exercice = models.CharField(
         "Exercice en cours",
         max_length=9,
@@ -49,6 +54,16 @@ class SiteSettings(BaseSiteSetting):
             ],
             heading="Coordonnées officielles",
         ),
+        MultiFieldPanel(
+            [
+                FieldPanel("linkedin_url"),
+                FieldPanel("youtube_url"),
+                FieldPanel("tiktok_url"),
+                FieldPanel("facebook_url"),
+                FieldPanel("instagram_url"),
+            ],
+            heading="Réseaux sociaux",
+        ),
         FieldPanel("default_og_image"),
     ]
 
@@ -73,6 +88,11 @@ class SiteSettings(BaseSiteSetting):
             "phone_secondary": self.phone_secondary,
             "postal_box": self.postal_box,
             "street_address": self.street_address,
+            "linkedin_url": self.linkedin_url,
+            "youtube_url": self.youtube_url,
+            "tiktok_url": self.tiktok_url,
+            "facebook_url": self.facebook_url,
+            "instagram_url": self.instagram_url,
             "current_exercice": self.current_exercice,
             "default_og_image": default_og,
         }

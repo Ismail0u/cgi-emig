@@ -40,6 +40,7 @@ class TeamMember(models.Model):
         verbose_name="Photo",
     )
     display_order = models.PositiveSmallIntegerField("Ordre d'affichage", default=0)
+    active = models.BooleanField("Afficher publiquement", default=True)
     publication_consent = models.BooleanField(
         "Consentement de publication obtenu",
         default=False,
@@ -54,6 +55,7 @@ class TeamMember(models.Model):
         FieldPanel("exercice"),
         FieldPanel("photo"),
         FieldPanel("display_order"),
+        FieldPanel("active"),
         FieldPanel("publication_consent"),
     ]
     api_fields = [
@@ -62,6 +64,7 @@ class TeamMember(models.Model):
         APIField("role_label"),
         APIField("exercice"),
         APIField("display_order"),
+        APIField("active"),
         APIField("photo", serializer=ImageRenditionField("fill-480x480|format-webp")),
     ]
 

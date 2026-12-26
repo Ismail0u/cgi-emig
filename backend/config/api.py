@@ -25,6 +25,7 @@ class TeamMembersAPIViewSet(BaseAPIViewSet):
         "role_label",
         "exercice",
         "display_order",
+        "active",
         "photo",
     ]
     listing_default_fields = BaseAPIViewSet.listing_default_fields + [
@@ -33,6 +34,7 @@ class TeamMembersAPIViewSet(BaseAPIViewSet):
         "role_label",
         "exercice",
         "display_order",
+        "active",
         "photo",
     ]
     known_query_parameters = BaseAPIViewSet.known_query_parameters.union(["exercice"])
@@ -40,7 +42,7 @@ class TeamMembersAPIViewSet(BaseAPIViewSet):
     name = "team-members"
 
     def get_queryset(self):
-        qs = TeamMember.objects.filter(publication_consent=True)
+        qs = TeamMember.objects.filter(publication_consent=True, active=True)
         exercice = self.request.GET.get("exercice")
         return qs.filter(exercice=exercice) if exercice else qs
 
