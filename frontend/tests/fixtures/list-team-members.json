@@ -14,6 +14,7 @@
       "role_label": "Président(e)",
       "exercice": "2026-2027",
       "display_order": 0,
+      "active": true,
       "photo": null
     }
   ]

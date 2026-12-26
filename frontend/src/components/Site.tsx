@@ -48,14 +48,42 @@ export async function SiteFooter() {
     safe(getSiteSettings(), null),
   ]);
   const links = visible([...MAIN_NAV, ...FOOTER_NAV], live);
+  const social = settings
+    ? [
+        { label: "LinkedIn", href: settings.linkedin_url, icon: "in" },
+        { label: "YouTube", href: settings.youtube_url, icon: "▶" },
+        { label: "TikTok", href: settings.tiktok_url, icon: "♪" },
+        { label: "Facebook", href: settings.facebook_url, icon: "f" },
+        { label: "Instagram", href: settings.instagram_url, icon: "◎" },
+      ].filter((item) => item.href)
+    : [];
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
-          <div>
+          <div className="footer-brand">
+            <div className="footer-brand__logos" aria-label="CGI EMIG">
+              <Image src="/brand/logo-cgi.png" alt="Logo du Club Génie Industriel" width={312} height={240} />
+              <span className="footer-brand__emig" aria-label="EMIG">EMIG</span>
+            </div>
             <p className="footer-motto">{settings?.motto || "Innovation – Rigueur – Performance"}</p>
             <p>{settings?.club_name ?? "Club Génie Industriel de l'EMIG"}, Niamey, Niger.</p>
           </div>
+          {social.length > 0 ? (
+            <div>
+              <h2>Réseaux sociaux</h2>
+              <ul className="footer-social">
+                {social.map((item) => (
+                  <li key={item.label}>
+                    <a href={item.href} rel="noopener noreferrer" target="_blank">
+                      <span aria-hidden="true">{item.icon}</span>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <div>
             <h2>Le site</h2>
             <ul>

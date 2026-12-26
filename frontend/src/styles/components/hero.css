@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------- home hero */
 .hero {
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 3.25rem);
   border-bottom: var(--bw) solid var(--c-line);
   background: var(--c-paper);
 }
@@ -89,6 +89,68 @@
 .hero__card--top,
 .hero__card--bottom {
   aspect-ratio: 4 / 3;
+}
+@media (max-width: 47.999rem) {
+  .hero__grid {
+    gap: var(--s-5);
+  }
+  .hero__collage {
+    position: relative;
+    display: block;
+    height: clamp(18rem, 82vw, 25rem);
+  }
+  .hero__card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .hero__card--main {
+    z-index: 3;
+    animation: hero-fade-main 18s infinite;
+  }
+  .hero__card--top {
+    z-index: 2;
+    animation: hero-fade-top 18s infinite;
+  }
+  .hero__card--bottom {
+    z-index: 1;
+    animation: hero-fade-bottom 18s infinite;
+  }
+  .hero__card::after {
+    position: absolute;
+    inset: 55% 0 0;
+    background: rgba(16, 29, 50, 0.42);
+    content: "";
+  }
+  .hero__card figcaption {
+    z-index: 2;
+  }
+}
+@keyframes hero-fade-main {
+  0%, 27% { opacity: 1; }
+  33%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes hero-fade-top {
+  0%, 27% { opacity: 0; }
+  33%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes hero-fade-bottom {
+  0%, 60% { opacity: 0; }
+  66%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (max-width: 47.999rem) and (prefers-reduced-motion: reduce) {
+  .hero__card {
+    animation: none !important;
+  }
+  .hero__card--top,
+  .hero__card--bottom {
+    display: none;
+  }
 }
 @media (min-width: 48rem) {
   .hero__grid {

@@ -1,18 +1,29 @@
 import Link from "next/link";
 import { Stream } from "@/components/Stream";
-import { Breadcrumbs, EmptyState, PageHeader, Section, safe } from "@/components/ui";
-import { getNavigationPaths, getPages, getSiteSettings, getTeamMembers } from "@/lib/api";
+import { Breadcrumbs, EmptyState, Img, PageHeader, Section, safe } from "@/components/ui";
+import { getPages, getSiteSettings, getTeamMembers } from "@/lib/api";
 import { initials } from "@/lib/format";
 import type { PageOf, TeamMember } from "@/lib/schemas";
-import { Img } from "@/components/ui";
 
 export async function AboutView({ page }: { page: PageOf<"pages.AboutPage"> }) {
-  const live = await safe(getNavigationPaths(), new Map<string, string>());
-  const subpages = [
-    { path: "le-club/bureau", label: "Bureau exécutif", text: "Les personnes qui animent le club cette année." },
-    { path: "le-club/commissions", label: "Commissions", text: "Trois commissions épaulent le Bureau." },
-    { path: "partenaires", label: "Partenaires", text: "Les structures qui soutiennent le club." },
-  ].filter((entry) => live.has(entry.path));
+  const settings = await safe(getSiteSettings(), null);
+  const exercice = settings?.current_exercice ?? "";
+  const members = exercice ? await safe(getTeamMembers(exercice), []) : [];
+  const bureau = members.filter((member) => member.role !== "CC");
+  const excludedHeadings = new Set([
+    "Comment le club est organisé",
+    "Les instances",
+  ]);
+  const publicBlocks: typeof page.body = [];
+  let excludeSection = false;
+  for (const block of page.body) {
+    if (block.type === "heading") {
+      excludeSection = excludedHeadings.has(block.value);
+      if (!excludeSection) publicBlocks.push(block);
+    } else if (!excludeSection) {
+      publicBlocks.push(block);
+    }
+  }
   return (
     <>
       <PageHeader
@@ -21,26 +32,25 @@ export async function AboutView({ page }: { page: PageOf<"pages.AboutPage"> }) {
         lede="Association des élèves du domaine industriel de l'EMIG, à Niamey."
       />
       <div className="container page-body">
-        <div className="split">
-          <Stream blocks={page.body} />
-          {subpages.length > 0 ? (
-            <aside className="aside-box" aria-label="Dans cette section">
-              <h2>Dans cette section</h2>
-              <ul style={{ listStyle: "none", display: "grid", gap: "var(--s-4)" }}>
-                {subpages.map((entry) => (
-                  <li key={entry.path}>
-                    <Link href={`/${entry.path}`}>
-                      <strong>{entry.label}</strong>
-                    </Link>
-                    <br />
-                    <span>{entry.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          ) : null}
-        </div>
+        {publicBlocks.length > 0 ? (
+          <div className="prose">
+            <Stream blocks={publicBlocks} />
+          </div>
+        ) : null}
       </div>
+      <Section index="01" title="Notre équipe">
+        {bureau.length > 0 ? (
+          <ul className="team-grid">
+            {bureau.map((member) => (
+              <Person key={member.id} member={member} />
+            ))}
+          </ul>
+        ) : (
+          <EmptyState title="La composition de l’équipe sera publiée prochainement.">
+            Les noms et photos ne sont affichés qu&apos;avec l&apos;accord des personnes concernées.
+          </EmptyState>
+        )}
+      </Section>
     </>
   );
 }

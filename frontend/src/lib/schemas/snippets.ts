@@ -13,6 +13,7 @@ export const teamMemberSchema = z.object({
   role_label: z.string(),
   exercice: z.string().regex(/^\d{4}-\d{4}$/),
   display_order: z.number().int(),
+  active: z.boolean().default(true),
   photo: imageSchema,
 });
 
@@ -35,6 +36,11 @@ export const siteSettingsSchema = z.object({
   phone_secondary: z.string(),
   postal_box: z.string(),
   street_address: z.string(),
+  linkedin_url: z.string().optional().default(""),
+  youtube_url: z.string().optional().default(""),
+  tiktok_url: z.string().optional().default(""),
+  facebook_url: z.string().optional().default(""),
+  instagram_url: z.string().optional().default(""),
   current_exercice: z.string(),
   default_og_image: imageSchema,
 });

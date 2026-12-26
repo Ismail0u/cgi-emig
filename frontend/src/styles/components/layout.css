@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------- page header and layout */
 .page-header {
-  padding-block: var(--s-8) var(--s-7);
+  padding-block: var(--s-6) var(--s-5);
   border-bottom: var(--bw) solid var(--c-line);
 }
 .eyebrow {
@@ -26,22 +26,22 @@
   max-width: 20ch;
 }
 .page-lede {
-  margin-top: var(--s-5);
+  margin-top: var(--s-4);
   max-width: 44rem;
   font-size: var(--fs-md);
   color: var(--c-ink-2);
 }
 .page-body {
-  padding-block: var(--s-7) 0;
+  padding-block: var(--s-5) 0;
 }
 .section {
-  padding-top: var(--s-8);
+  padding-top: var(--s-6);
 }
 .section__head {
   display: flex;
   align-items: baseline;
   gap: var(--s-4);
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
   padding-bottom: var(--s-3);
   border-bottom: var(--bw) solid var(--c-ink);
 }
