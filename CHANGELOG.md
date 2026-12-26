@@ -5,6 +5,13 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (editorial interface)
+- Replaced the homepage hero with an overlapping three-photo collage on desktop and bottom
+  overlay cards on mobile, using optimized WebP copies of the supplied CGI/EMIG photographs.
+- Added reusable visual cards for news, events and projects, with consistent ratios and fallbacks.
+- Added a CMS-driven, reduced-motion-aware partner logo marquee.
+- Added cover-image fields for event pages and active/display-order fields for partner snippets.
+
 ### Added (demo content and deployment)
 - Added `seed_demo_data` to load clearly marked, non-indexed presentation data for events,
   projects, news and generic partners. The command is idempotent and supports `--unseed`.
