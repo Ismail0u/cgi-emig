@@ -3,8 +3,6 @@
 Every title or partner name carries a DEMO marker, and every demo page is noindex.
 """
 
-import datetime as dt
-
 EVENTS = (
     (
         "demo-visite-technique",
