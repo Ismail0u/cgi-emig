@@ -58,7 +58,7 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -91,7 +91,7 @@ jobs:
       # the newest PyPI release and pip-audit reports no corrective Pillow version.
       # Remove this exception when a fixed Pillow release becomes available.
       - run: pip-audit -r backend/requirements.txt --ignore-vuln CVE-2026-137940
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm audit --omit=dev --audit-level=high
