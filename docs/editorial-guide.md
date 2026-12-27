@@ -19,6 +19,9 @@ compte ; jamais de mot de passe partagé.
 5. Le site se met à jour en quelques secondes ; en cas de défaillance, au plus tard en 5 minutes.
 
 ## Règles qui protègent le club
+- **Image du Hero :** publiez une photo seulement après avoir obtenu les consentements
+  nécessaires. Cochez « Consentement de publication de l’image obtenu » et renseignez son texte
+  alternatif. Une illustration est affichée tant qu’aucune photo autorisée n’est configurée.
 - **Événement :** gardez le statut « Date souhaitée, à confirmer » tant que la structure n'a pas
   répondu par écrit. Passez à « Confirmé » seulement avec la date ET le lieu. La structure hôte
   n'est affichée qu'à partir de « Confirmé ». Ne marquez jamais « Réalisé » un événement à venir.

@@ -1,3 +1,16 @@
+{
+	auto_https disable_redirects
+}
+
+# Keep redirects aligned with the published host port, which may differ from 443 locally.
+http://{$FRONTEND_DOMAIN} {
+	redir https://{$FRONTEND_DOMAIN}:{$CADDY_HTTPS_PORT}{uri} permanent
+}
+
+http://{$CMS_DOMAIN} {
+	redir https://{$CMS_DOMAIN}:{$CADDY_HTTPS_PORT}{uri} permanent
+}
+
 # Public site
 {$FRONTEND_DOMAIN} {
 	encode zstd gzip
@@ -16,6 +29,13 @@
 
 	@api path /api/*
 	respond @api 404
+
+	@internal path /internal/*
+	respond @internal 404
+
+	# Wagtail documents are served through /documents with collection permissions.
+	@direct_document_media path /media/documents/*
+	respond @direct_document_media 404
 
 	handle_path /media/* {
 		root * /srv/media

@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "total_count": 1
+  },
+  "items": [
+    {
+      "id": 1,
+      "name": "Structure de test",
+      "relation": "HOST",
+      "website": "",
+      "description": "",
+      "logo": null
+    }
+  ]
+}

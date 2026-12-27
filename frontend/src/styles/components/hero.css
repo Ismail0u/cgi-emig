@@ -1,0 +1,197 @@
+/* ---------------------------------------------------------------- home hero */
+.hero {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+  border-bottom: var(--bw) solid var(--c-line);
+  background: var(--c-paper);
+}
+.hero__grid {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+}
+.hero__copy {
+  min-width: 0;
+  max-width: 38rem;
+}
+.hero__eyebrow {
+  margin: 0 0 var(--s-4);
+  color: var(--c-blue);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: var(--bw-strong);
+  margin: 0 var(--s-3) 0.22em 0;
+  background: var(--c-orange);
+}
+.hero__title {
+  max-width: 12ch;
+  color: var(--c-ink);
+  font-size: clamp(2.75rem, 5.7vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  text-wrap: initial;
+}
+.hero__title span {
+  display: block;
+}
+.hero__title span:last-child {
+  color: var(--c-blue);
+}
+.hero__intro {
+  max-width: 42ch;
+  margin: var(--s-5) 0 0;
+  color: var(--c-ink-2);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+}
+.hero__actions {
+  margin-top: var(--s-5);
+}
+.hero__collage {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.hero__card {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--c-ink);
+  box-shadow: 0 0.75rem 2rem rgba(16, 29, 50, 0.12);
+}
+.hero__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero__card figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--s-3) var(--s-4);
+  background: rgba(16, 29, 50, 0.76);
+  color: var(--c-white);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.hero__card--main,
+.hero__card--top,
+.hero__card--bottom {
+  aspect-ratio: 4 / 3;
+}
+@media (max-width: 47.999rem) {
+  .hero__grid {
+    gap: var(--s-5);
+  }
+  .hero__collage {
+    position: relative;
+    display: block;
+    height: clamp(18rem, 82vw, 25rem);
+  }
+  .hero__card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .hero__card--main {
+    z-index: 3;
+    animation: hero-fade-main 18s infinite;
+  }
+  .hero__card--top {
+    z-index: 2;
+    animation: hero-fade-top 18s infinite;
+  }
+  .hero__card--bottom {
+    z-index: 1;
+    animation: hero-fade-bottom 18s infinite;
+  }
+  .hero__card::after {
+    position: absolute;
+    inset: 55% 0 0;
+    background: rgba(16, 29, 50, 0.42);
+    content: "";
+  }
+  .hero__card figcaption {
+    z-index: 2;
+  }
+}
+@keyframes hero-fade-main {
+  0%, 27% { opacity: 1; }
+  33%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes hero-fade-top {
+  0%, 27% { opacity: 0; }
+  33%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes hero-fade-bottom {
+  0%, 60% { opacity: 0; }
+  66%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (max-width: 47.999rem) and (prefers-reduced-motion: reduce) {
+  .hero__card {
+    animation: none !important;
+  }
+  .hero__card--top,
+  .hero__card--bottom {
+    display: none;
+  }
+}
+@media (min-width: 48rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(var(--s-5), 4vw, var(--s-8));
+  }
+  .hero__title {
+    font-size: clamp(2.6rem, 5.8vw, 4.75rem);
+  }
+  .hero__collage {
+    position: relative;
+    display: block;
+    height: clamp(32rem, 46vw, 43rem);
+  }
+  .hero__card--main {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 18%;
+    width: 72%;
+    height: 68%;
+  }
+  .hero__card--top {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    top: 0;
+    width: 44%;
+    height: 42%;
+  }
+  .hero__card--bottom {
+    position: absolute;
+    z-index: 4;
+    right: 2%;
+    bottom: 0;
+    width: 48%;
+    height: 43%;
+  }
+}
+@media (min-width: 64rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  }
+}

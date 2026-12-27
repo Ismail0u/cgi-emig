@@ -1,0 +1,133 @@
+/* ---------------------------------------------------------------- states and misc */
+.empty {
+  padding: var(--s-5) var(--s-6);
+  border-left: var(--bw-strong) solid var(--c-orange);
+  background: var(--c-paper-2);
+  color: var(--c-ink-2);
+}
+.empty strong {
+  display: block;
+  color: var(--c-ink);
+  margin-bottom: var(--s-1);
+}
+.cta-band {
+  margin-top: var(--s-9);
+  padding-block: var(--s-8);
+  background: var(--c-blue-deep);
+  color: var(--c-white);
+}
+.cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+.cta-band .eyebrow {
+  color: var(--c-paper-2);
+}
+.cta-band h2 {
+  font-size: var(--fs-xl);
+  max-width: 22ch;
+  margin-bottom: var(--s-5);
+}
+.breadcrumbs {
+  margin-bottom: var(--s-5);
+  font-size: var(--fs-sm);
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: var(--s-2);
+  color: var(--c-ink-2);
+}
+.downloads {
+  list-style: none;
+  border-top: var(--bw) solid var(--c-ink);
+}
+.downloads li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: var(--s-4);
+  border-bottom: var(--bw) solid var(--c-line);
+}
+.cover {
+  margin-bottom: var(--s-6);
+}
+.contact-list {
+  list-style: none;
+  display: grid;
+  gap: var(--s-5);
+  max-width: 40rem;
+}
+.contact-list li {
+  padding-top: var(--s-3);
+  border-top: var(--bw) solid var(--c-ink);
+}
+.contact-list strong {
+  display: block;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-ink-2);
+}
+.contact-list a,
+.contact-list span {
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.contact-form {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 40rem;
+  margin-top: var(--s-6);
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  min-height: 3rem;
+  width: 100%;
+  border: var(--bw) solid var(--c-ink);
+  background: var(--c-white);
+  color: var(--c-ink);
+  font: inherit;
+  padding: var(--s-2);
+}
+.contact-form textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+.contact-form .honeypot {
+  position: absolute;
+  left: -10000px;
+}
+.form-status {
+  max-width: 40rem;
+  border-left: var(--s-1) solid var(--c-burgundy);
+  padding: var(--s-3);
+  background: var(--c-paper-2);
+}
+.draft-banner {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  gap: var(--s-4);
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s-3) var(--gutter);
+  background: var(--c-burgundy);
+  color: var(--c-white);
+  font-weight: 600;
+}
+.draft-banner a {
+  color: var(--c-white);
+}

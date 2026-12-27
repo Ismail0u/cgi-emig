@@ -1,0 +1,65 @@
+/*
+ * Design tokens. Single source of truth for the visual identity.
+ * The navy and graphite palette keeps the club's existing logo legible on a warm technical paper.
+ *
+ * Contrast rules (checked by tests/tokens.test.ts):
+ *  - ink and ink-2 on paper: body text.
+ *  - blue on paper: links and headings (>= 4.5:1).
+ *  - orange is reserved for rules, markers, focus rings and large numerals.
+ *  - burgundy is a rare accent (draft banner, one panel).
+ *
+ * Breakpoints (media queries cannot read custom properties, values repeated in styles/components/*.css):
+ *   --bp-sm 40rem (640px) | --bp-md 48rem (768px) | --bp-lg 64rem (1024px) | --bp-xl 80rem (1280px)
+ */
+:root {
+  /* colors */
+  --c-paper: #f5f6f4;
+  --c-paper-2: #dce1e5;
+  --c-line: #8a95a1;
+  --c-ink: #202832;
+  --c-ink-2: #35404b;
+  --c-blue: #174d6e;
+  --c-blue-deep: #101d32;
+  --c-orange: #b85a00;
+  --c-burgundy: #731029;
+  --c-white: #ffffff;
+
+  /* typography: self-hosted variable fonts, with system fallbacks */
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.25rem;
+  --fs-lg: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --fs-xl: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  --fs-display: clamp(2.75rem, 1.2rem + 8.5vw, 7rem);
+  --lh-tight: 1.02;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+  --measure: 68ch;
+
+  /* spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+
+  /* layout */
+  --container: 75rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 4.5rem;
+
+  /* borders */
+  --bw: 1px;
+  --bw-strong: 3px;
+  --radius: 2px;
+
+  /* motion (disabled under prefers-reduced-motion in base.css) */
+  --dur: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
