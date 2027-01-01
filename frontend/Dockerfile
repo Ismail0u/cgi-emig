@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --prefer-offline --fetch-retries=5 --fetch-timeout=120000
 
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 ARG SITE_URL=http://localhost:3000
 ENV SITE_URL=$SITE_URL
@@ -16,7 +16,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # revalidation TTL fills them at runtime.
 RUN npm run build
 
-FROM node:22-alpine AS run
+FROM node:26-alpine AS run
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
